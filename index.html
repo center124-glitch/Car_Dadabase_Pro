@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>Car Database V30 - Professional Edition</title>
+<title>Car Database V31 - Professional Edition</title>
 <!-- ==================== V20: ไอคอนแอปและการติดตั้งบนหน้าจอ (PWA) ====================
      ฝังไอคอนเป็น base64 ในไฟล์เดียว เพื่อให้ยังเป็น Web App ไฟล์เดียวตามเดิม
      ไม่ต้องอัปโหลดไฟล์รูปแยก และทำงานได้แม้เปิดจากเครื่องโดยตรง
@@ -1585,7 +1585,7 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
     <div class="header-left">
       <span class="header-icon">🏎️</span>
       <div>
-        <h1 class="main-title" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap"><svg class="header-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgBgHeader" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient><radialGradient id="lgGlowHeader" cx="0.25" cy="0.12" r="0.75"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="120" fill="url(#lgBgHeader)"/><rect width="512" height="512" rx="120" fill="url(#lgGlowHeader)"/><path d="M150 66 L362 66 L404 200 L108 200 Z" fill="#c2410c"/><path d="M172 89 L340 89 L372 186 L140 186 Z" fill="#fffbeb" fill-opacity="0.95"/><rect x="86" y="176" width="340" height="190" rx="52" fill="#f97316"/><rect x="112" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="324" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="202" y="243" width="108" height="30" rx="12" fill="#c2410c"/><rect x="138" y="396" width="236" height="66" rx="20" fill="#22d3ee"/><g fill="#0f172a"><rect x="168" y="416" width="30" height="26" rx="6"/><rect x="210" y="416" width="22" height="26" rx="6"/><rect x="244" y="416" width="34" height="26" rx="6"/><rect x="290" y="416" width="26" height="26" rx="6"/><rect x="328" y="416" width="30" height="26" rx="6"/></g></svg><span>Car Database V30 - Professional Edition</span></h1>
+        <h1 class="main-title" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap"><svg class="header-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgBgHeader" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient><radialGradient id="lgGlowHeader" cx="0.25" cy="0.12" r="0.75"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="120" fill="url(#lgBgHeader)"/><rect width="512" height="512" rx="120" fill="url(#lgGlowHeader)"/><path d="M150 66 L362 66 L404 200 L108 200 Z" fill="#c2410c"/><path d="M172 89 L340 89 L372 186 L140 186 Z" fill="#fffbeb" fill-opacity="0.95"/><rect x="86" y="176" width="340" height="190" rx="52" fill="#f97316"/><rect x="112" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="324" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="202" y="243" width="108" height="30" rx="12" fill="#c2410c"/><rect x="138" y="396" width="236" height="66" rx="20" fill="#22d3ee"/><g fill="#0f172a"><rect x="168" y="416" width="30" height="26" rx="6"/><rect x="210" y="416" width="22" height="26" rx="6"/><rect x="244" y="416" width="34" height="26" rx="6"/><rect x="290" y="416" width="26" height="26" rx="6"/><rect x="328" y="416" width="30" height="26" rx="6"/></g></svg><span>Car Database V31 - Professional Edition</span></h1>
         <div class="title-sub">ระบบจัดการทะเบียนรถ • Seacon SBK</div>
       </div>
     </div>
@@ -1827,7 +1827,7 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
         </div>
         <div class="input-group">
           <label>ยี่ห้อ</label>
-          <select id="inBrand">
+          <select id="inBrand" onchange="updateModelOptions()">
             <option value="">-- เลือกยี่ห้อ --</option>
             <optgroup label="🇯🇵 ญี่ปุ่น"><option>Toyota</option><option>Honda</option><option>Isuzu</option><option>Mitsubishi</option><option>Nissan</option><option>Mazda</option><option>Suzuki</option><option>Subaru</option><option>Lexus</option><option>Hino</option><option>Daihatsu</option></optgroup>
             <optgroup label="🔋 EV / จีน"><option>BYD</option><option>MG</option><option>Neta</option><option>Deepal</option><option>GWM</option><option>GWM Haval</option><option>GWM ORA</option><option>AION</option><option>Geely</option><option>Changan</option><option>Chery</option><option>Jaecoo</option><option>Zeekr</option><option>Omoda</option><option>Riddara</option><option>Wuling</option><option>XPeng</option><option>Denza</option></optgroup>
@@ -1837,7 +1837,14 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
             <option value="อื่นๆ">อื่นๆ</option>
           </select>
         </div>
-        <div class="input-group"><label>รุ่นรถ</label><input type="text" id="inModel" placeholder="เช่น Altis, Civic"></div>
+        <div class="input-group">
+          <label>รุ่นรถ <span id="modelHint" style="font-weight:400;opacity:.6;font-size:.72rem"></span></label>
+          <!-- V31: ใช้ input คู่กับ datalist แทน select เพราะรถบางคันเป็นรุ่นพิเศษหรือรุ่นนำเข้า
+               ที่ไม่มีในรายการ ผู้ใช้จึงต้องพิมพ์เองได้เสมอ ระบบเพียงช่วยเติมให้เร็วขึ้น -->
+          <input type="text" id="inModel" list="modelOptions" autocomplete="off"
+                 placeholder="เลือกยี่ห้อก่อน หรือพิมพ์รุ่นได้เลย">
+          <datalist id="modelOptions"></datalist>
+        </div>
         <div class="input-group">
           <label>สี</label>
           <select id="inColor">
@@ -20977,6 +20984,9 @@ function editCarById(id,e){
   document.getElementById('inPlate').value=car.plate||'';
   document.getElementById('inLp').value=car.lp||'';
   document.getElementById('inBrand').value=car.brand||'';
+  /* V31: โหลดรายการรุ่นของยี่ห้อนั้นก่อนเติมค่า เพื่อให้ผู้ใช้เห็นตัวเลือกครบทันทีที่กดแก้ไข
+     (ลำดับสำคัญ: ถ้าเติมค่าก่อนเรียก datalist จะยังว่างอยู่) */
+  try{ updateModelOptions(); }catch(e){}
   document.getElementById('inModel').value=car.model||'';
   document.getElementById('inColor').value=car.color||'';
   document.getElementById('inShop').value=car.shop||'';
@@ -21666,7 +21676,10 @@ const CLOUD_FIELDS    = ['id','type','no','month','name','tel','plate','lp','bra
    ถ้า localStorage ถูกปฏิเสธ (Safari โหมดส่วนตัว / เปิดไฟล์แบบ file://)
    จะโยน SecurityError ตั้งแต่บรรทัดนี้ ทำให้สคริปต์ทั้งไฟล์หยุดทำงาน
    ผลคือแอปเปิดไม่ขึ้นเลย ไม่ใช่แค่จำค่าไม่ได้ จึงต้องผ่านชั้นกลางทุกจุด */
-let CLOUD_URL       = lsGet(CLOUD_URL_KEY, '') || '';
+/* V31: ตั้ง URL ของ Apps Script เป็นค่าเริ่มต้น ผู้ใช้จึงใช้งานได้ทันทีโดยไม่ต้องตั้งค่าเอง
+   ค่าที่ผู้ใช้บันทึกไว้เองจะถูกใช้ก่อนเสมอ (ค่าเริ่มต้นนี้เป็นเพียงค่าตั้งต้น) */
+const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbx_BJtU_87e7a0gKhU31zoN7UsM3tkL9LhtxGqdbf2nFc7aJr_8mQvGD2MLAz_n5S36IA/exec';
+let CLOUD_URL       = lsGet(CLOUD_URL_KEY, '') || DEFAULT_CLOUD_URL;
 let cloudRev        = null;          // เลขรุ่นข้อมูลล่าสุดที่เครื่องนี้รู้จัก
 let cloudSnapshot   = new Map();     // ภาพข้อมูลล่าสุดที่ซิงก์สำเร็จ (ใช้หา diff)
 let cloudBusy       = false;
@@ -21972,7 +21985,7 @@ const GS_MODE_KEY  = 'carDB_sheetMode';
 const GS_POLL_MS   = 60000;   // ดึงข้อมูลซ้ำทุก 60 วินาที (gviz ไม่มี API เช็คเวอร์ชัน จึงไม่ควรถี่กว่านี้)
 
 // V24: ผ่านชั้นกลางเช่นเดียวกับ CLOUD_URL — สี่บรรทัดนี้ก็ทำงานตอนโหลดสคริปต์
-let SHEET_ID   = lsGet(GS_ID_KEY, '')   || '12NZsNiyEMlJmd5Rl-6gUYZlLZEYbMqodYfgDKRirSIY';
+let SHEET_ID   = lsGet(GS_ID_KEY, '')   || '1phQLm4XosL6rFjIFEgPa69D5995P52LvqzF2Zm6fYA4';
 let SHEET_TAB  = lsGet(GS_TAB_KEY, '')  || '';
 let SHEET_MODE = lsGet(GS_MODE_KEY, '') || 'replace';   // replace | merge
 let sheetAuto  = lsGet(GS_AUTO_KEY, '') === '1';
@@ -22165,7 +22178,17 @@ function gsFetchJSONP(){
     window[cb] = res => {
       cleanup();
       try{
-        if(!res || !res.table) throw new Error('รูปแบบข้อมูลจากชีตไม่ถูกต้อง');
+        /* V31: gviz ตอบกลับเป็น object ที่มี status:'error' พร้อมรายละเอียดสาเหตุ
+           เดิมเราแจ้งเพียง "รูปแบบข้อมูลไม่ถูกต้อง" ซึ่งไม่ช่วยให้ผู้ใช้แก้ปัญหาได้เลย
+           สาเหตุที่พบบ่อยคือชีตยังไม่ได้เปิดสิทธิ์ให้คนทั่วไปอ่าน */
+        if(res && res.status === 'error'){
+          const detail = (res.errors || []).map(e => e.detailed_message || e.message || e.reason).join(' · ');
+          const reason = /access|permission|denied|auth/i.test(detail || '')
+            ? 'ชีตยังไม่ได้เปิดสิทธิ์ให้อ่าน — เปิดชีต → Share → General access → Anyone with the link → Viewer'
+            : (detail || 'ไม่ทราบสาเหตุ');
+          throw new Error(reason);
+        }
+        if(!res || !res.table) throw new Error('ชีตไม่ได้ส่งตารางข้อมูลกลับมา — ตรวจสอบ Sheet ID และสิทธิ์การเข้าถึง');
         const cols = res.table.cols || [];
         let rows   = res.table.rows || [];
         let labels = cols.map(c => c.label || '');
@@ -22187,22 +22210,53 @@ function gsFetchJSONP(){
 }
 
 let gsLastMethod = '';
+
+/* V31: ช่องทางที่สาม — ดึงข้อมูลผ่าน Apps Script แทน gviz
+   ข้อดีที่เหนือกว่าสองวิธีแรกอย่างชัดเจน:
+     • ไม่ต้องเปิดชีตให้คนทั่วไปอ่าน เพราะสคริปต์ทำงานด้วยสิทธิ์ของเจ้าของชีตเอง
+       (ปลอดภัยกว่ามากสำหรับข้อมูลชื่อและเบอร์โทรของลูกค้า)
+     • ไม่ติดปัญหา CORS เพราะใช้ JSONP ผ่าน callback เช่นเดียวกับระบบคลาวด์
+     • ได้ข้อมูลที่ผ่านการจับคู่คอลัมน์จากฝั่งเซิร์ฟเวอร์แล้ว จึงตรงโครงสร้างเสมอ
+   จึงถูกจัดให้ลองเป็นลำดับแรกเมื่อมีการตั้งค่า URL ของ Apps Script ไว้ */
+async function gsFetchViaAppsScript(){
+  if(!CLOUD_URL) throw new Error('ยังไม่ได้ตั้งค่า URL ของ Apps Script');
+  const d = await cloudJsonp({ action: 'list' });
+  const rows = (d.rows || []).map(r => cloudNormRec(r));
+  if(!rows.length) throw new Error('Apps Script ส่งข้อมูลว่างกลับมา');
+  return rows;
+}
+
 async function gsFetchRows(){
-  if(!SHEET_ID) throw new Error('ยังไม่ได้ระบุ Google Sheet ID');
-  try{
-    const r = await gsFetchCSV();
-    gsLastMethod = 'CSV';
-    return r;
-  }catch(e1){
+  const errors = [];
+
+  // ลำดับที่ 1: Apps Script (ถ้าตั้งค่าไว้) — เสถียรและปลอดภัยที่สุด
+  if(CLOUD_URL){
+    try{
+      const r = await gsFetchViaAppsScript();
+      gsLastMethod = 'Apps Script';
+      return r;
+    }catch(e){ errors.push('Apps Script: ' + e.message); }
+  }
+
+  if(!SHEET_ID && !CLOUD_URL) throw new Error('ยังไม่ได้ระบุ Google Sheet ID หรือ URL ของ Apps Script');
+
+  // ลำดับที่ 2: CSV — ค่าตรงกับที่แสดงในชีตทุกตัวอักษร แต่ติด CORS เมื่อเปิดจากเครื่อง
+  if(SHEET_ID){
+    try{
+      const r = await gsFetchCSV();
+      gsLastMethod = 'CSV';
+      return r;
+    }catch(e){ errors.push('CSV: ' + e.message); }
+
+    // ลำดับที่ 3: JSONP — ใช้ได้ทุกที่ แต่ต้องเปิดสิทธิ์ชีตให้คนทั่วไปอ่าน
     try{
       const r = await gsFetchJSONP();
       gsLastMethod = 'JSONP';
       return r;
-    }catch(e2){
-      // แจ้งสาเหตุของวิธีหลักด้วย เพราะมักเป็นเรื่องสิทธิ์การแชร์ ไม่ใช่เรื่อง URL ผิด
-      throw new Error(e2.message + ' (วิธีสำรอง CSV: ' + e1.message + ')');
-    }
+    }catch(e){ errors.push('JSONP: ' + e.message); }
   }
+
+  throw new Error('ดึงข้อมูลไม่สำเร็จทุกช่องทาง — ' + errors.join(' | '));
 }
 
 /* ---------- นำข้อมูลเข้าระบบ ---------- */
@@ -22681,7 +22735,7 @@ function renderReport(){
 
   const foot = pageNo => `
     <div class="rpt-foot">
-      <span>เอกสารจัดทำโดยระบบอัตโนมัติ · แหล่งข้อมูล: ระบบฐานข้อมูลทะเบียนรถ V30 — ข้อมูล ณ ${stamp}</span>
+      <span>เอกสารจัดทำโดยระบบอัตโนมัติ · แหล่งข้อมูล: ระบบฐานข้อมูลทะเบียนรถ V31 — ข้อมูล ณ ${stamp}</span>
       <span>${runNo} · หน้า ${pageNo} จาก 2</span>
     </div>`;
 
@@ -23291,6 +23345,131 @@ function guardDataOperation(name, fn){
   };
 }
 
+
+/* ==================== V31: ฐานข้อมูลยี่ห้อและรุ่นรถยนต์ในประเทศไทย ====================
+   รวบรวมจากสองแหล่ง เพื่อให้ครอบคลุมทั้งรถที่ขายอยู่และรถที่พบจริงในลานจอด
+     1) รุ่นที่จำหน่ายในตลาดไทย ทั้งรุ่นปัจจุบันและรุ่นเก่าที่ยังวิ่งอยู่จำนวนมาก
+     2) รุ่นที่พบจริงในฐานข้อมูลนี้ (สแกนจาก 4,529 รายการ) เพื่อไม่ให้ผู้ใช้ต้องพิมพ์เอง
+        ในรุ่นที่ลานจอดนี้เจอบ่อย เช่น D-Max ตู้ทึบ, Hi-Lander, Sunny Neo
+
+   หมายเหตุการออกแบบ: ช่องรุ่นใช้ input คู่กับ datalist ไม่ใช่ select
+   เพราะรถบางคันเป็นรุ่นพิเศษหรือรุ่นนำเข้าที่ไม่มีในรายการ
+   ผู้ใช้จึงต้องพิมพ์เองได้เสมอ ระบบเพียงช่วยเติมให้เร็วขึ้นเท่านั้น            */
+const BRAND_MODELS = {
+  'Toyota': ['Vios','Yaris','Yaris Ativ','Yaris Cross','Corolla Altis','Corolla Cross','Camry','C-HR','Fortuner','Hilux Revo','Hilux Vigo','Hilux Champ','Innova','Innova Zenix','Sienta','Alphard','Vellfire','Majesty','Commuter','Hiace','Avanza','Veloz','Wish','Prius','Altis','Soluna','Tiger','Mighty X','Estima','Granvia','Land Cruiser','Land Cruiser Prado','Supra','86','GR86','GR Yaris','bZ4X','Rush','Fortuner Leader','Hilux Revo Rocco','Ventury','Corona','Crown','Yaris ATIV Hybrid'],
+  'Honda': ['City','City Hatchback','City e:HEV','Civic','Civic Type R','Accord','Jazz','HR-V','CR-V','BR-V','WR-V','Freed','Mobilio','Brio','Brio Amaze','Stepwgn','Odyssey','Stream','CR-Z','Insight','S2000','NSX','e:N1','ZR-V','Elysion','Legend','Prelude','Integra'],
+  'Isuzu': ['D-Max','D-Max Hi-Lander','D-Max V-Cross','D-Max Spark','D-Max ตู้ทึบ','MU-X','MU-7','TFR','Dragon Eyes','Dragon Power','Rodeo','Adventure Master','Grand Adventure','NLR','NMR','NPR','NQR','FRR','FTR','FVM','Elf','Forward'],
+  'Mitsubishi': ['Mirage','Attrage','Xpander','Xpander Cross','Xpander HEV','XForce','Triton','Triton Athlete','Pajero','Pajero Sport','Lancer','Lancer EX','Lancer Cedia','Space Wagon','Strada','Galant','Outlander','Outlander PHEV','L200','Titan','Delica','Mirage G4','Fuso'],
+  'Nissan': ['Almera','Almera Turbo','March','Note','Sylphy','Teana','Tiida','Juke','Kicks','Kicks e-POWER','X-Trail','Terra','Navara','Navara Pro-4X','Serena','Sunny','Sunny Neo','Cefiro','Livina','Elgrand','Leaf','GT-R','Fairlady Z','NV350','Big M','Frontier','Urvan','Pulsar'],
+  'Mazda': ['Mazda2','Mazda3','Mazda6','CX-3','CX-30','CX-5','CX-8','CX-60','CX-9','BT-50','MX-5','MX-30','Mazda2 Sedan','Mazda2 Hatchback','323','626','Protege','Tribute','Fighter','Familia','Premacy'],
+  'Suzuki': ['Swift','Ciaz','Celerio','Ertiga','XL7','Carry','APV','Jimny','S-Presso','Vitara','Grand Vitara','Caribian','Swift GLX','Ertiga Hybrid','Fronx'],
+  'Subaru': ['XV','Forester','Outback','Impreza','WRX','WRX STI','BRZ','Legacy','Levorg','Crosstrek'],
+  'Lexus': ['ES','IS','LS','GS','NX','RX','UX','LX','LM','RC','CT200h','GX','RZ'],
+  'Hino': ['Victor','Dutro','Ranger','300 Series','500 Series','700 Series','Mega'],
+  'Daihatsu': ['Mira','Terios','Move','Hijet','Copen'],
+
+  'BYD': ['Atto 3','Atto 2','Dolphin','Seal','Sealion 6','Sealion 7','Sealion 5','M6','Seal U','Han','Tang','Song Plus','T3','eMAX 7'],
+  'MG': ['MG3','MG4 EV','MG5','MG ZS','MG ZS EV','MG HS','MG HS PHEV','MG GS','MG6','MG EP','MG ES','MG S5 EV','MG VS HEV','MG Cyberster','MG Extender','MG Maxus 9','MG V80','MG RX5'],
+  'Neta': ['Neta V','Neta V-II','Neta X','Neta S','Neta GT','Neta Aya'],
+  'Deepal': ['Deepal S07','Deepal L07','Deepal S05','Deepal E07'],
+  'GWM Haval': ['Haval H6','Haval H6 PHEV','Haval Jolion','Haval H9','Haval Dargo'],
+  'GWM ORA': ['ORA Good Cat','ORA Good Cat GT','ORA 03','ORA 07'],
+  'GWM': ['Tank 300','Tank 500','Poer','Cannon','Wey 80'],
+  'AION': ['AION Y Plus','AION ES','AION V','AION Hyptec HT','AION S'],
+  'Geely': ['Geely EX5','Geely Starray','Geely Coolray','Geely Okavango'],
+  'Changan': ['Changan Lumin','Changan CS55','Changan Hunter','Changan Nevo Q05','Changan Deepal'],
+  'Chery': ['Tiggo 7 Pro','Tiggo 8 Pro','Tiggo 5X','Arrizo'],
+  'Jaecoo': ['Jaecoo J7','Jaecoo J7 PHEV','Jaecoo J8','Jaecoo J5'],
+  'Zeekr': ['Zeekr X','Zeekr 001','Zeekr 007','Zeekr 009'],
+  'Omoda': ['Omoda C5','Omoda 5 EV','Omoda C7'],
+  'Riddara': ['Riddara RD6'],
+  'Wuling': ['Wuling Bingo','Wuling Air EV','Wuling Cloud EV'],
+  'XPeng': ['XPeng G6','XPeng G9','XPeng X9','XPeng P7'],
+  'Denza': ['Denza D9','Denza N7','Denza Z9GT'],
+  'Aion': ['AION Y Plus','AION ES','AION V'],
+  /* ชื่อที่สะกดต่างกันในข้อมูลจริง — ใส่ไว้เพื่อให้เลือกรุ่นได้เหมือนกัน */
+  'GWM (Haval)': ['Haval H6','Haval H6 PHEV','Haval Jolion','Haval H9','Haval Dargo'],
+  'ORA': ['ORA Good Cat','ORA Good Cat GT','ORA 03','ORA 07'],
+
+  'Mercedes-Benz': ['A-Class','A200','B-Class','C-Class','C180','C200','C220d','C250','C300','C350e','CLA','CLA200','CLS','E-Class','E200','E220d','E250','E300','E300e','E350e','S-Class','S350','S450','S500','GLA','GLA200','GLA250','GLB','GLC','GLC220d','GLC300e','GLC350e','GLE','GLS','V-Class','Vito','Sprinter','SLK','SL','AMG GT','EQA','EQB','EQE','EQS','G-Class','G350','ML','GL','CLK'],
+  'BMW': ['116i','118i','120i','218i','220i','320d','320i','325i','330e','330i','520d','523i','525d','528i','530e','530i','730Ld','740i','745Le','X1','X2','X3','X4','X5','X6','X7','Z4','i3','i4','i5','i7','iX','iX1','iX3','M2','M3','M4','M5','Series 3','Series 5','Series 7'],
+  'Audi': ['A1','A3','A4','A5','A6','A7','A8','Q2','Q3','Q5','Q7','Q8','e-tron','Q4 e-tron','TT','RS3','RS5','S3'],
+  'Volkswagen': ['Golf','Polo','Passat','Tiguan','Touareg','Caravelle','Beetle','Jetta','Caddy','Transporter','ID.4'],
+  'Volvo': ['XC40','XC60','XC90','S60','S90','V60','V90','C40','EX30','EX90','S80','S40'],
+  'Porsche': ['911','Cayenne','Macan','Panamera','Boxster','Cayman','Taycan','718'],
+  'Mini': ['Cooper','Cooper S','Countryman','Clubman','Paceman','John Cooper Works','Cooper SE'],
+  'Peugeot': ['208','2008','3008','5008','308','508','Partner','Expert'],
+  'Land Rover': ['Defender','Discovery','Discovery Sport','Range Rover','Range Rover Sport','Range Rover Evoque','Range Rover Velar','Freelander'],
+  'Jaguar': ['XE','XF','XJ','F-Pace','E-Pace','I-Pace','F-Type'],
+  'Renault': ['Captur','Koleos','Megane','Zoe'],
+
+  'Ford': ['Ranger','Ranger Raptor','Ranger Wildtrak','Everest','Ranger XLT','Fiesta','Focus','Ecosport','Escape','Territory','Mustang','Explorer','Expedition','Laser','Escort','Transit','Ranger XL'],
+  'Chevrolet': ['Colorado','Trailblazer','Captiva','Cruze','Aveo','Sonic','Spark','Optra','Zafira','Camaro','Corvette','Trax'],
+  'Tesla': ['Model 3','Model Y','Model S','Model X','Cybertruck'],
+  'Jeep': ['Wrangler','Grand Cherokee','Compass','Renegade','Cherokee','Gladiator'],
+  'Cadillac': ['Escalade','CT5','XT5'],
+  'Rivian': ['R1T','R1S'],
+  'Hyundai': ['H-1','Staria','Creta','Tucson','Santa Fe','Elantra','Accent','Getz','Ioniq','Ioniq 5','Ioniq 6','Kona','Palisade','Starex','Grand Starex','Sonata','i10','i20','i30'],
+  'Kia': ['Carnival','Sorento','Sportage','Seltos','Picanto','Cerato','Rio','Soul','Carens','EV6','EV9','Niro','Grand Carnival'],
+  'SsangYong': ['Rexton','Korando','Actyon','Tivoli','Musso','Stavic'],
+
+  'Ferrari': ['488','812','F8 Tributo','Roma','SF90','Portofino','296 GTB','Purosangue','California'],
+  'Lamborghini': ['Huracan','Urus','Aventador','Revuelto','Gallardo'],
+  'Maserati': ['Ghibli','Levante','Quattroporte','Grecale','MC20','GranTurismo'],
+  'Bentley': ['Continental GT','Bentayga','Flying Spur'],
+  'Rolls-Royce': ['Ghost','Phantom','Cullinan','Wraith','Dawn','Spectre'],
+  'Aston Martin': ['DB11','DBX','Vantage','DBS','DB12'],
+  'McLaren': ['720S','765LT','Artura','GT','570S'],
+  'Lotus': ['Emira','Eletre','Evora','Exige','Elise'],
+
+  'Great Wall': ['Haval H6','Haval Jolion','Ora Good Cat','Poer','Tank 300'],
+  'Foton': ['Tunland','View','Aumark'],
+  'Tata': ['Xenon','Super Ace'],
+  'Proton': ['Saga','Persona','Preve','Exora'],
+  'Holden': ['Commodore','Colorado'],
+  'Opel': ['Corsa','Astra','Zafira'],
+  'Fiat': ['500','Panda','Ducato'],
+  'Alfa Romeo': ['Giulia','Stelvio','Giulietta'],
+  'Citroen': ['C3','C4','C5 Aircross','Berlingo'],
+  'Skoda': ['Octavia','Superb','Kodiaq','Karoq'],
+  'Mahindra': ['Scorpio','XUV500','Pik Up'],
+  'Thairung': ['Transformer','Adventure'],
+  'DFSK': ['Glory 580','Glory 500','C35'],
+  'Maxus': ['Maxus 9','Maxus T60','Maxus V80','Maxus Mifa 9'],
+  'Volt': ['City EV','Pearl'],
+  'Mine Mobility': ['Mine SPA1','Mine Mobility MT30'],
+  'อื่นๆ': []
+};
+
+/* เติมรายการรุ่นลงใน datalist ตามยี่ห้อที่ผู้ใช้เลือก */
+function updateModelOptions(){
+  const brandEl = document.getElementById('inBrand');
+  const listEl  = document.getElementById('modelOptions');
+  const modelEl = document.getElementById('inModel');
+  if(!brandEl || !listEl || !modelEl) return;
+
+  const brand = (brandEl.value || '').trim();
+  let models = BRAND_MODELS[brand];
+
+  /* ถ้ายี่ห้อนั้นไม่มีในฐานข้อมูล (เช่นชื่อสะกดต่างเล็กน้อยจากชีต)
+     ให้ดึงรุ่นที่เคยบันทึกไว้จริงกับยี่ห้อนั้นมาใช้แทน — ข้อมูลของผู้ใช้เองย่อมตรงที่สุด */
+  if(!models || !models.length){
+    const seen = new Set();
+    (Array.isArray(cars) ? cars : []).forEach(c => {
+      if(String(c.brand || '').trim().toLowerCase() === brand.toLowerCase()){
+        const m = String(c.model || '').trim();
+        if(m) seen.add(m);
+      }
+    });
+    models = [...seen].sort((a,b) => a.localeCompare(b, ['th','en']));
+  }
+
+  listEl.innerHTML = models.map(m => `<option value="${esc(m)}"></option>`).join('');
+  modelEl.placeholder = brand
+    ? (models.length ? 'เลือกหรือพิมพ์รุ่น (' + models.length + ' รุ่น)' : 'พิมพ์ชื่อรุ่น')
+    : 'เลือกยี่ห้อก่อน หรือพิมพ์รุ่นได้เลย';
+}
+
 // ==================== INIT ====================
 window.addEventListener('DOMContentLoaded',()=>{
   initIntroStats();
@@ -23312,6 +23491,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   });
   ['handleSave','handleUpdate','importJSON','confirmReset'].forEach(fn => guardDataOperation(fn));
   updateSaveChip(true);  // V19: แสดงสถานะที่จัดเก็บข้อมูลตั้งแต่เปิดหน้า
+  try{ updateModelOptions(); }catch(e){}   // V31: เตรียมรายการรุ่นให้พร้อมใช้
   initInstallPrompt();   // V20: เชิญชวนติดตั้งแอปลงหน้าจอ (เฉพาะเมื่อยังไม่ได้ติดตั้ง)
   /* V29: คีย์ลัดสำหรับผู้ใช้ที่ทำงานกับระบบทุกวัน ลดการจับเมาส์
      ทุกปุ่มลัดถูกปิดไว้ขณะพิมพ์ในช่องกรอก เพื่อไม่ให้ไปรบกวนการกรอกข้อมูล */
