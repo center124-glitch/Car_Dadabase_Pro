@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>Car Database V31 - Professional Edition</title>
+<title>Car Database V32 - Professional Edition</title>
 <!-- ==================== V20: ไอคอนแอปและการติดตั้งบนหน้าจอ (PWA) ====================
      ฝังไอคอนเป็น base64 ในไฟล์เดียว เพื่อให้ยังเป็น Web App ไฟล์เดียวตามเดิม
      ไม่ต้องอัปโหลดไฟล์รูปแยก และทำงานได้แม้เปิดจากเครื่องโดยตรง
@@ -1585,7 +1585,7 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
     <div class="header-left">
       <span class="header-icon">🏎️</span>
       <div>
-        <h1 class="main-title" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap"><svg class="header-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgBgHeader" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient><radialGradient id="lgGlowHeader" cx="0.25" cy="0.12" r="0.75"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="120" fill="url(#lgBgHeader)"/><rect width="512" height="512" rx="120" fill="url(#lgGlowHeader)"/><path d="M150 66 L362 66 L404 200 L108 200 Z" fill="#c2410c"/><path d="M172 89 L340 89 L372 186 L140 186 Z" fill="#fffbeb" fill-opacity="0.95"/><rect x="86" y="176" width="340" height="190" rx="52" fill="#f97316"/><rect x="112" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="324" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="202" y="243" width="108" height="30" rx="12" fill="#c2410c"/><rect x="138" y="396" width="236" height="66" rx="20" fill="#22d3ee"/><g fill="#0f172a"><rect x="168" y="416" width="30" height="26" rx="6"/><rect x="210" y="416" width="22" height="26" rx="6"/><rect x="244" y="416" width="34" height="26" rx="6"/><rect x="290" y="416" width="26" height="26" rx="6"/><rect x="328" y="416" width="30" height="26" rx="6"/></g></svg><span>Car Database V31 - Professional Edition</span></h1>
+        <h1 class="main-title" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap"><svg class="header-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgBgHeader" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient><radialGradient id="lgGlowHeader" cx="0.25" cy="0.12" r="0.75"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="120" fill="url(#lgBgHeader)"/><rect width="512" height="512" rx="120" fill="url(#lgGlowHeader)"/><path d="M150 66 L362 66 L404 200 L108 200 Z" fill="#c2410c"/><path d="M172 89 L340 89 L372 186 L140 186 Z" fill="#fffbeb" fill-opacity="0.95"/><rect x="86" y="176" width="340" height="190" rx="52" fill="#f97316"/><rect x="112" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="324" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="202" y="243" width="108" height="30" rx="12" fill="#c2410c"/><rect x="138" y="396" width="236" height="66" rx="20" fill="#22d3ee"/><g fill="#0f172a"><rect x="168" y="416" width="30" height="26" rx="6"/><rect x="210" y="416" width="22" height="26" rx="6"/><rect x="244" y="416" width="34" height="26" rx="6"/><rect x="290" y="416" width="26" height="26" rx="6"/><rect x="328" y="416" width="30" height="26" rx="6"/></g></svg><span>Car Database V32 - Professional Edition</span></h1>
         <div class="title-sub">ระบบจัดการทะเบียนรถ • Seacon SBK</div>
       </div>
     </div>
@@ -22397,6 +22397,13 @@ function initSheetLink(){
    - ไม่ใช้ Chart.js/html2canvas/jsPDF เพราะไฟล์นี้ต้องเปิดออฟไลน์ได้ 100%
      กราฟจึงวาดด้วย CSS และการออกรายงานใช้ window.print() (Save as PDF) ซึ่งฟอนต์ไทยคมชัดกว่าการแคปหน้าจอ */
 
+/* V32: รวมชื่อหน่วยงานไว้เป็นค่าคงที่จุดเดียว
+   เดิมชื่อศูนย์การค้าถูกเขียนตรง ๆ ในเทมเพลตใบรายงาน หากมีการเปลี่ยนชื่อสาขา
+   หรือนำระบบไปใช้ที่สาขาอื่น ต้องไล่แก้ทีละจุดและมีโอกาสตกหล่น
+   การรวมไว้ที่เดียวทำให้แก้ครั้งเดียวมีผลทั้งระบบ */
+const ORG_NAME = 'ศูนย์การค้าซีคอนบางแค';
+const ORG_DEPT = 'แผนกลานจอดรถ (Parking Operations)';
+
 const RPT_TYPES = [
   { key:'รถยนต์ลูกค้าทั่วไป',        label:'ลูกค้าทั่วไป',    color:'#3b82f6' },
   { key:'รถยนต์VIP',                 label:'VIP',             color:'#f59e0b' },
@@ -22721,7 +22728,7 @@ function renderReport(){
           <rect x="138" y="396" width="236" height="66" rx="20" fill="#22d3ee"/>
         </svg>
         <div>
-          <div class="rpt-org">ศูนย์การค้าซีคอนสแควร์ · แผนกลานจอดรถ (Parking Operations)</div>
+          <div class="rpt-org">${ORG_NAME} · ${ORG_DEPT}</div>
           <div class="rpt-title">รายงานสรุปการลงทะเบียนยานพาหนะ</div>
           <div class="rpt-sub"><span class="rpt-badge">รายงาน${periodLabel}</span><span>${S.R.label}</span></div>
         </div>
@@ -22735,7 +22742,7 @@ function renderReport(){
 
   const foot = pageNo => `
     <div class="rpt-foot">
-      <span>เอกสารจัดทำโดยระบบอัตโนมัติ · แหล่งข้อมูล: ระบบฐานข้อมูลทะเบียนรถ V31 — ข้อมูล ณ ${stamp}</span>
+      <span>เอกสารจัดทำโดยระบบอัตโนมัติ · แหล่งข้อมูล: ระบบฐานข้อมูลทะเบียนรถ V32 — ข้อมูล ณ ${stamp}</span>
       <span>${runNo} · หน้า ${pageNo} จาก 2</span>
     </div>`;
 
