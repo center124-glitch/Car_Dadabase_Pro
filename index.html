@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>Car Database V33 - Professional Edition</title>
+<title>Car Database V34 - Professional Edition</title>
 <!-- ==================== V20: ไอคอนแอปและการติดตั้งบนหน้าจอ (PWA) ====================
      ฝังไอคอนเป็น base64 ในไฟล์เดียว เพื่อให้ยังเป็น Web App ไฟล์เดียวตามเดิม
      ไม่ต้องอัปโหลดไฟล์รูปแยก และทำงานได้แม้เปิดจากเครื่องโดยตรง
@@ -1501,12 +1501,408 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
 }
 
 </style>
+
+<style id="v34-motion">
+/* ==========================================================================
+   V34 MOTION LAYER — ชั้นการเคลื่อนไหวและมิติภาพ
+   วางไว้ท้าย <head> เพื่อให้ลำดับความสำคัญสูงกว่าสไตล์เดิมโดยไม่ต้องใช้ !important
+   หลักการ: ทุกอนิเมชันต้อง "บอกข้อมูล" อย่างน้อยหนึ่งอย่าง
+   (กำลังโหลด / ของใหม่เพิ่งเข้ามา / กดได้ / เรียงลำดับความสำคัญ)
+   และต้องปิดได้หมดเมื่อผู้ใช้ตั้งค่า prefers-reduced-motion
+   ========================================================================== */
+
+/* ---------- A) หน้าเปิดโปรแกรม (Intro) ---------- */
+
+/* ลำแสงไฟหน้ารถกวาดเฉียงผ่านจอ ความถี่ต่ำ ไม่รบกวนการอ่าน */
+.intro-beam{
+  position:absolute;top:-30%;left:-45%;width:48%;height:170%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,214,10,.055) 38%,rgba(255,255,255,.10) 50%,rgba(6,182,212,.055) 62%,transparent);
+  filter:blur(14px);transform:rotate(14deg);
+  animation:introBeamSweep 5.2s cubic-bezier(.45,.05,.55,.95) .25s infinite;
+}
+@keyframes introBeamSweep{
+  0%{left:-45%;opacity:0}
+  12%{opacity:1}
+  70%{opacity:.85}
+  100%{left:118%;opacity:0}
+}
+
+/* ฝุ่นแสงลอยขึ้น — ชิ้นส่วนถูกสร้างด้วย JS พร้อม --x/--d/--s ประจำชิ้น */
+.intro-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.intro-dust i{
+  position:absolute;bottom:-10px;left:var(--x,50%);
+  width:var(--s,3px);height:var(--s,3px);border-radius:50%;
+  background:rgba(6,182,212,.75);box-shadow:0 0 8px rgba(6,182,212,.6);
+  animation:introDustRise var(--dur,9s) linear var(--d,0s) infinite;
+  opacity:0;
+}
+.intro-dust i:nth-child(3n){background:rgba(249,115,22,.75);box-shadow:0 0 8px rgba(249,115,22,.55)}
+.intro-dust i:nth-child(5n){background:rgba(255,255,255,.7);box-shadow:0 0 7px rgba(255,255,255,.5)}
+@keyframes introDustRise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  8%{opacity:.9}
+  70%{opacity:.6}
+  100%{transform:translateY(-105vh) translateX(var(--drift,14px));opacity:0}
+}
+
+/* ขอบจอมืดลงเล็กน้อย ดึงสายตาเข้าหากลางจอ */
+.intro-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(2,6,14,.45) 78%,rgba(2,6,14,.78) 100%);
+}
+
+/* เวทีโลโก้ + วงแหวนพลังงานขยายออก (ให้ความรู้สึกว่าระบบกำลังตื่น) */
+.intro-logo-stage{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.intro-logo-stage .intro-icon-wrap{margin-bottom:0;position:relative;z-index:2}
+.intro-ring{
+  position:absolute;width:112px;height:112px;border-radius:30px;pointer-events:none;
+  border:1.5px solid rgba(6,182,212,.5);opacity:0;
+  animation:introRingOut 3s cubic-bezier(.22,.8,.3,1) infinite;
+}
+.intro-ring.r1{animation-delay:.9s}
+.intro-ring.r2{animation-delay:1.9s;border-color:rgba(249,115,22,.45)}
+.intro-ring.r3{animation-delay:2.9s;border-color:rgba(255,255,255,.3)}
+@keyframes introRingOut{
+  0%{transform:scale(1);opacity:0}
+  15%{opacity:.85}
+  100%{transform:scale(2.15);opacity:0}
+}
+
+/* โลโก้: เข้าแบบพลิกเข้าหาผู้ใช้ ดูมีน้ำหนักกว่าการย่อ-ขยายธรรมดา */
+.intro-logo-stage .intro-icon-wrap{
+  animation:introLogoFlip 1.05s cubic-bezier(.16,1,.3,1) both,
+            introBorderPulse 3s ease-in-out 1.2s infinite;
+}
+@keyframes introLogoFlip{
+  0%{opacity:0;transform:perspective(900px) rotateX(-55deg) rotateZ(-10deg) scale(.6) translateY(26px)}
+  60%{opacity:1}
+  100%{opacity:1;transform:perspective(900px) rotateX(0) rotateZ(0) scale(1) translateY(0)}
+}
+
+/* กวาดแสงผ่านชื่อโปรแกรมหนึ่งครั้งตอนเปิด แล้วเงียบ ไม่กวนสายตาต่อเนื่อง */
+.intro-title-wrap{position:relative;display:inline-block;overflow:hidden;padding:0 6px}
+.intro-title-sweep{
+  position:absolute;top:0;bottom:0;width:38%;left:-45%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  filter:blur(6px);
+  animation:introTitleSweep 1.5s cubic-bezier(.4,0,.2,1) 1.25s 2 both;
+}
+@keyframes introTitleSweep{0%{left:-45%;opacity:0}20%{opacity:1}100%{left:112%;opacity:0}}
+
+/* แถบความคืบหน้า + ตัวเลขเปอร์เซ็นต์กำกับ */
+.intro-loader-meta{display:flex;justify-content:flex-end;margin-top:7px}
+.intro-loader-pct{
+  font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;letter-spacing:1px;
+  color:#22d3ee;text-shadow:0 0 12px rgba(34,211,238,.45);
+}
+.intro-loader-bar::after{
+  content:'';position:absolute;right:0;top:-3px;bottom:-3px;width:9px;border-radius:99px;
+  background:#fff;filter:blur(3px);opacity:.9;
+}
+.intro-loader-bar{position:relative}
+
+/* ปุ่มเข้าสู่ระบบ: มีวงพลังเต้นรอบ บอกว่า "กดได้เลย ไม่ต้องรอ" */
+.intro-enter-btn{position:relative;overflow:hidden}
+.intro-enter-btn::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.42) 46%,transparent 64%);
+  transform:translateX(-120%);
+}
+.intro-enter-btn:not([disabled]):hover::before{animation:btnSheen .85s ease forwards}
+@keyframes btnSheen{to{transform:translateX(120%)}}
+
+/* ออกจากหน้าเปิด: ยกฉากขึ้นแบบม่าน พร้อมเบลอ ให้รู้สึกว่า "เข้า" ไปอีกชั้น */
+#introScreen.fade-out{
+  opacity:0;transform:scale(1.08);filter:blur(10px);
+  clip-path:inset(0 0 100% 0);
+  transition:opacity .72s cubic-bezier(.55,0,.3,1),
+             transform .72s cubic-bezier(.55,0,.3,1),
+             filter .5s ease,
+             clip-path .72s cubic-bezier(.76,0,.24,1);
+}
+/* ตัวแอปลอยขึ้นรับช่วงต่อทันทีที่ม่านเปิด */
+body.app-entered .container{animation:appEnterRise .62s cubic-bezier(.16,1,.3,1) both}
+@keyframes appEnterRise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ---------- B) แดชบอร์ด ---------- */
+
+/* การ์ด KPI ไหลเข้าเป็นลำดับจากซ้ายไปขวา ผู้ใช้กวาดตาตามได้ว่ามีกี่ใบ */
+.kpi-grid > .kpi-card{animation:kpiCardIn .5s cubic-bezier(.16,1,.3,1) both}
+.kpi-grid > .kpi-card:nth-child(1){animation-delay:.02s}
+.kpi-grid > .kpi-card:nth-child(2){animation-delay:.06s}
+.kpi-grid > .kpi-card:nth-child(3){animation-delay:.10s}
+.kpi-grid > .kpi-card:nth-child(4){animation-delay:.14s}
+.kpi-grid > .kpi-card:nth-child(5){animation-delay:.18s}
+.kpi-grid > .kpi-card:nth-child(6){animation-delay:.22s}
+.kpi-grid > .kpi-card:nth-child(7){animation-delay:.26s}
+.kpi-grid > .kpi-card:nth-child(8){animation-delay:.30s}
+.kpi-grid > .kpi-card:nth-child(9){animation-delay:.34s}
+.kpi-grid > .kpi-card:nth-child(10){animation-delay:.38s}
+@keyframes kpiCardIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+
+/* แสงกวาดผ่านการ์ดเมื่อชี้ — ยืนยันว่าการ์ดนี้กดได้ (ทุกใบลิงก์ไปที่ตัวกรอง) */
+.kpi-card::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);
+  transform:translateX(-130%);opacity:0;
+}
+.kpi-card:hover{transform:translateY(-4px) scale(1.012)}
+.kpi-card:hover::before{animation:kpiSheen .7s cubic-bezier(.4,0,.2,1) forwards}
+.kpi-card:active{transform:translateY(-1px) scale(.99);transition-duration:.08s}
+@keyframes kpiSheen{0%{transform:translateX(-130%);opacity:.9}100%{transform:translateX(130%);opacity:0}}
+[data-theme="dark"] .kpi-card::before{
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 66%);
+}
+/* ค่าในการ์ดอยู่เหนือชั้นแสงกวาด ไม่ถูกบังตอน hover */
+.kpi-card .c-top,.kpi-card .c-value,.kpi-card .c-label{position:relative;z-index:2}
+
+/* เผยเนื้อหาเมื่อเลื่อนถึง — ผูกด้วย IntersectionObserver ใน JS
+   ใส่คลาส .v34-reveal ไว้ล่วงหน้าไม่ได้ ต้องให้ JS ใส่ เพื่อถ้า JS พัง เนื้อหาก็ยังแสดงปกติ */
+.v34-reveal{opacity:0;transform:translateY(20px)}
+.v34-reveal.in{animation:revealUp .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes revealUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* แท่งกราฟงอกขึ้นจากฐาน เห็นการเปรียบเทียบสัดส่วนชัดกว่าโผล่มาทันที */
+.chart-wrap.grow .chart-bar{animation:barGrow .7s cubic-bezier(.16,1,.3,1) both;transform-origin:bottom}
+.chart-wrap.grow .chart-col:nth-child(1) .chart-bar{animation-delay:.03s}
+.chart-wrap.grow .chart-col:nth-child(2) .chart-bar{animation-delay:.07s}
+.chart-wrap.grow .chart-col:nth-child(3) .chart-bar{animation-delay:.11s}
+.chart-wrap.grow .chart-col:nth-child(4) .chart-bar{animation-delay:.15s}
+.chart-wrap.grow .chart-col:nth-child(5) .chart-bar{animation-delay:.19s}
+.chart-wrap.grow .chart-col:nth-child(6) .chart-bar{animation-delay:.23s}
+.chart-wrap.grow .chart-col:nth-child(7) .chart-bar{animation-delay:.27s}
+.chart-wrap.grow .chart-col:nth-child(8) .chart-bar{animation-delay:.31s}
+.chart-wrap.grow .chart-col:nth-child(n+9) .chart-bar{animation-delay:.35s}
+@keyframes barGrow{from{transform:scaleY(0);opacity:.35}to{transform:scaleY(1);opacity:1}}
+
+/* แท็บคำสั่ง: ขีดใต้แท็บที่เปิดอยู่ยืดออกมา บอกตำแหน่งปัจจุบันชัดเจน */
+.cmd-tab{position:relative;overflow:hidden}
+.cmd-tab::after{
+  content:'';position:absolute;left:50%;right:50%;bottom:4px;height:2.5px;border-radius:99px;
+  background:rgba(255,255,255,.92);transition:left .26s var(--spring,cubic-bezier(.16,1,.3,1)),right .26s var(--spring,cubic-bezier(.16,1,.3,1));
+}
+.cmd-tab.active::after{left:16%;right:16%}
+.cmd-tab:active{transform:translateY(0) scale(.97)}
+
+/* แผงที่เปิดออก: เลื่อนลงพร้อมคลี่ความสูง ดูต่อเนื่องกับแท็บที่กด */
+.cmd-panel.active{animation:panelDrop .32s cubic-bezier(.16,1,.3,1) both}
+@keyframes panelDrop{
+  from{opacity:0;transform:translateY(-10px) scaleY(.97);transform-origin:top}
+  to{opacity:1;transform:none}
+}
+
+/* หัวข้อส่วนต่าง ๆ: ขีดเน้นยืดออกตอนเผย ใช้นำสายตาเริ่มอ่าน */
+.sec-title{position:relative}
+.sec-title::after{
+  content:'';position:absolute;left:0;bottom:-5px;height:2.5px;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--primary,#1d4ed8),transparent);
+}
+.v34-reveal.in .sec-title::after{animation:ruleGrow .7s cubic-bezier(.16,1,.3,1) .12s both}
+@keyframes ruleGrow{to{width:62px}}
+
+/* ปุ่มทั้งระบบ: กดแล้วยุบเล็กน้อย ให้รู้ว่าแตะติดแล้วแม้เครือข่ายช้า */
+button:not(.intro-enter-btn):not(.cmd-tab):active{transform:scale(.975)}
+
+/* แถวตารางที่เพิ่งถูกเพิ่ม/แก้ไข เน้นหนึ่งครั้งแล้วจบ */
+tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
+@keyframes rowFlash{
+  0%{background:rgba(34,197,94,.26)}
+  60%{background:rgba(34,197,94,.12)}
+  100%{background:transparent}
+}
+
+/* ---------- C) เคารพการตั้งค่าผู้ใช้: ปิดการเคลื่อนไหวทั้งหมด ---------- */
+@media (prefers-reduced-motion:reduce){
+  .intro-beam,.intro-dust,.intro-title-sweep,.intro-ring{display:none}
+  .intro-vignette{opacity:.5}
+  .kpi-grid > .kpi-card,.v34-reveal,.v34-reveal.in,.cmd-panel.active,
+  .chart-wrap.grow .chart-bar,.intro-logo-stage .intro-icon-wrap,
+  body.app-entered .container{animation:none}
+  .v34-reveal{opacity:1;transform:none}
+  .kpi-card::before{display:none}
+  .kpi-card:hover{transform:none}
+  #introScreen.fade-out{filter:none;clip-path:none;transform:none}
+}
+
+/* ---------- D) ไม่ให้ชั้นนี้ไปปรากฏในใบรายงาน/งานพิมพ์ ---------- */
+@media print{
+  .intro-beam,.intro-dust,.intro-vignette,.intro-ring,.intro-title-sweep{display:none}
+  .v34-reveal{opacity:1 !important;transform:none !important;animation:none !important}
+  .kpi-grid > .kpi-card,.chart-wrap.grow .chart-bar{animation:none !important}
+}
+
+/* ==========================================================================
+   V34-B) พื้นหลังแดชบอร์ด — ไล่ระดับมีชีวิต แทนพื้นสีเรียบ
+   เงื่อนไขที่คุมทุกค่าในส่วนนี้:
+     1) ตัวอักษรต้องคมและคอนทราสต์ไม่ลด → โหมดสว่างใช้ alpha ต่ำมาก (.05-.12)
+     2) ห้ามทำให้เครื่องช้า → เคลื่อนไหวด้วย transform/opacity เท่านั้น
+        ไม่แอนิเมต filter:blur เพราะต้องคำนวณเบลอใหม่ทุกเฟรม (กินจริง)
+     3) ชั้นไล่ระดับใหญ่มักเห็นเป็นริ้ว (banding) → ปิดท้ายด้วยชั้น grain
+   ========================================================================== */
+
+/* ชั้นแม่: อยู่ใต้เนื้อหาทั้งหมด (.container ใช้ z-index:1) */
+.bg-orbs{z-index:0}
+.bg-orbs > *{position:absolute;pointer-events:none}
+
+/* ---- ออโรรา: สนามสีใหญ่ลอยช้า ให้ความลึกแทนพื้นสีเรียบ ---- */
+.bg-aurora{inset:-18%;overflow:hidden}
+.au{
+  position:absolute;border-radius:50%;
+  /* เบลอตั้งค่าครั้งเดียว ไม่แอนิเมต — ค่าเคลื่อนไหวอยู่ที่ transform เท่านั้น */
+  filter:blur(90px);
+  will-change:transform,opacity;
+}
+.au.a1{width:58vw;height:58vw;min-width:420px;min-height:420px;top:-12%;left:-10%;
+  background:radial-gradient(circle at 35% 35%,rgba(249,115,22,.26),transparent 68%);
+  animation:auDrift1 34s ease-in-out infinite}
+.au.a2{width:52vw;height:52vw;min-width:380px;min-height:380px;bottom:-16%;right:-12%;
+  background:radial-gradient(circle at 60% 40%,rgba(6,182,212,.24),transparent 68%);
+  animation:auDrift2 42s ease-in-out infinite}
+.au.a3{width:40vw;height:40vw;min-width:300px;min-height:300px;top:34%;left:46%;
+  background:radial-gradient(circle at 50% 50%,rgba(139,92,246,.20),transparent 70%);
+  animation:auDrift3 50s ease-in-out infinite}
+.au.a4{width:34vw;height:34vw;min-width:260px;min-height:260px;top:4%;right:16%;
+  background:radial-gradient(circle at 50% 50%,rgba(34,197,94,.16),transparent 70%);
+  animation:auDrift4 58s ease-in-out infinite}
+
+/* โหมดสว่าง: ลดน้ำหนักลงมาก ให้เป็นแค่ไอระเหยสีบาง ๆ บนพื้นขาวนวล */
+:root .bg-aurora{opacity:.42}
+/* โหมดมืด: เพิ่มน้ำหนักและความอิ่มตัว ให้พื้นดูมีมิติไม่ทึบตัน
+   (ตรงกับที่เคยขอไว้ว่าโหมดมืดควรโดดเด่นกว่าธีมมืดทั่วไป) */
+[data-theme="dark"] .bg-aurora{opacity:.82;filter:saturate(1.15)}
+
+/* เส้นทางลอยต่างกันทุกก้อน ไม่ให้เห็นจังหวะซ้ำเป็นลูป */
+@keyframes auDrift1{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  33%{transform:translate3d(6vw,4vh,0) scale(1.12)}
+  66%{transform:translate3d(-3vw,7vh,0) scale(.96)}
+}
+@keyframes auDrift2{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  40%{transform:translate3d(-7vw,-5vh,0) scale(1.14)}
+  70%{transform:translate3d(4vw,-2vh,0) scale(.94)}
+}
+@keyframes auDrift3{
+  0%,100%{transform:translate3d(-50%,-50%,0) scale(1)}
+  50%{transform:translate3d(-56%,-44%,0) scale(1.22)}
+}
+@keyframes auDrift4{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  45%{transform:translate3d(-5vw,6vh,0) scale(1.10)}
+}
+/* a3 ตั้งจุดหมุนที่กลางก้อนเอง จึงต้องชดเชยตำแหน่งไว้ตั้งแต่ต้น */
+.au.a3{transform:translate3d(-50%,-50%,0)}
+
+/* ---- พื้นลานจอด: เส้นตารางลู่เข้าหาเส้นขอบฟ้า ----
+   สื่อถึงเส้นช่องจอดรถแบบเบามือ ไม่ใช่ภาพประกอบตรงตัว
+   ไล่โปร่งใสด้วย mask เพื่อให้จางหายก่อนถึงเนื้อหา */
+.bg-floor{
+  left:-25%;right:-25%;bottom:-6%;height:62vh;
+  background-image:
+    linear-gradient(rgba(30,58,138,.085) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,58,138,.085) 1px,transparent 1px);
+  background-size:76px 76px;
+  transform:perspective(560px) rotateX(66deg);
+  transform-origin:bottom center;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95),transparent 78%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,.95),transparent 78%);
+  animation:floorPan 26s linear infinite;
+  opacity:.55;
+}
+[data-theme="dark"] .bg-floor{
+  background-image:
+    linear-gradient(rgba(94,234,212,.11) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(94,234,212,.11) 1px,transparent 1px);
+  opacity:.8;
+}
+/* เลื่อนลายตารางทีละหนึ่งช่อง แล้ววนซ้ำ — ต่อเนื่องไร้รอยต่อ */
+@keyframes floorPan{from{background-position:0 0}to{background-position:0 76px}}
+
+/* ---- แสงกวาดกว้างรอบละ 22 วินาที ----
+   ให้ความรู้สึกว่าหน้าจอ "มีชีวิต" โดยไม่ดึงสายตาออกจากตัวเลข
+   ความถี่ต่ำเป็นเรื่องตั้งใจ: ถ้าเร็วกว่านี้จะกลายเป็นสิ่งรบกวนเวลาอ่านรายงานนาน ๆ */
+.bg-sweep{
+  top:-30%;bottom:-30%;width:46vw;left:-55vw;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.52) 48%,transparent);
+  filter:blur(46px);transform:rotate(12deg);
+  animation:bgSweep 22s cubic-bezier(.5,.08,.5,.92) 3s infinite;
+  opacity:.5;
+}
+[data-theme="dark"] .bg-sweep{
+  background:linear-gradient(100deg,transparent,rgba(125,211,252,.16) 48%,transparent);
+  opacity:.9;
+}
+@keyframes bgSweep{
+  0%{left:-55vw;opacity:0}
+  14%{opacity:1}
+  80%{opacity:.75}
+  100%{left:108vw;opacity:0}
+}
+
+/* ---- แสงเรืองด้านบน: ยึดหัวเว็บให้ดูตั้งอยู่ในลำแสง ไม่ลอยบนพื้นเปล่า ---- */
+.bg-topglow{
+  top:0;left:50%;transform:translateX(-50%);
+  width:min(1200px,120vw);height:300px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(99,102,241,.16),transparent 72%);
+  animation:topGlowBreath 12s ease-in-out infinite;
+}
+[data-theme="dark"] .bg-topglow{
+  background:radial-gradient(ellipse at 50% 0%,rgba(129,140,248,.26),transparent 72%);
+}
+@keyframes topGlowBreath{0%,100%{opacity:.7}50%{opacity:1}}
+
+/* ---- ชั้นเกรน: แก้ริ้วสี (banding) ที่เกิดกับไล่ระดับขนาดใหญ่ ----
+   ใช้ feTurbulence เป็น data-URI จึงไม่ต้องโหลดไฟล์ภาพใด ๆ — ยังทำงานออฟไลน์ 100%
+   ไม่มีอนิเมชันโดยเจตนา: เกรนที่ขยับจะกลายเป็นภาพสั่นและกินแรงเครื่องมาก */
+.bg-grain{
+  inset:0;opacity:.035;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+[data-theme="dark"] .bg-grain{opacity:.055;mix-blend-mode:overlay}
+
+/* ---- เนื้อหาต้องอ่านได้เหนือพื้นหลังที่มีชีวิต ----
+   ให้แผ่นเนื้อหาหลักมีฝ้าเบลอหลังแผ่น จะได้แยกชั้นจากพื้นชัดเจน
+   ใช้เฉพาะที่รองรับ backdrop-filter เพื่อไม่ให้เบราว์เซอร์เก่าเห็นพื้นทึบผิดสี */
+@supports (backdrop-filter:blur(2px)){
+  /* เจตนาไม่ใส่ .table-section: backdrop-filter สร้าง containing block ใหม่
+     ซึ่งจะทำให้หัวตาราง position:sticky ข้างในหยุดติดขอบบน (หัวตารางจะเลื่อนหายไป) */
+  .card-form,.cmd-bar{backdrop-filter:blur(7px) saturate(1.04)}
+}
+
+/* ---- จอเล็ก: ลดภาระการวาด ----
+   มือถือมีพื้นที่น้อย ชั้นพื้นหลังจึงได้ประโยชน์น้อยแต่เสียแรงเครื่องเท่าเดิม */
+@media (max-width:640px){
+  .au{filter:blur(64px)}
+  .au.a4{display:none}
+  .bg-floor{height:42vh;background-size:54px 54px}
+  @keyframes floorPan{from{background-position:0 0}to{background-position:0 54px}}
+  .bg-sweep{display:none}
+  .bg-grain{opacity:.02}
+}
+
+/* ---- เคารพการตั้งค่าผู้ใช้: พื้นหลังนิ่งสนิทแต่ยังสวย ---- */
+@media (prefers-reduced-motion:reduce){
+  .au,.bg-floor,.bg-sweep,.bg-topglow{animation:none}
+  .bg-sweep{display:none}
+}
+
+/* ---- งานพิมพ์/ใบรายงาน: ตัดพื้นหลังออกทั้งหมด ไม่ให้เปลืองหมึกและสีเพี้ยน ---- */
+@media print{
+  .bg-orbs{display:none !important}
+}
+</style>
 </head>
 <body data-theme="light">
 
 <!-- ==================== INTRO SCREEN ==================== -->
 <div id="introScreen">
   <div class="intro-grid"></div>
+  <!-- V34: ลำแสงไฟหน้ารถกวาดผ่านจอ — สื่อถึงรถเข้าลานจอด ให้หน้าเปิดมีเรื่องเล่า ไม่ใช่แค่โลโก้นิ่ง -->
+  <div class="intro-beam"></div>
+  <!-- V34: ชั้นฝุ่นแสง สร้างด้วย JS เพื่อไม่ให้ HTML บวมและปรับจำนวนตามขนาดจอได้ -->
+  <div class="intro-dust" id="introDust"></div>
+  <div class="intro-vignette"></div>
   <div class="intro-orb intro-orb1"></div>
   <div class="intro-orb intro-orb2"></div>
   <div class="intro-orb intro-orb3"></div>
@@ -1516,9 +1912,15 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
   <div class="intro-corner bl"></div>
   <div class="intro-corner br"></div>
   <div class="intro-content">
+    <div class="intro-logo-stage">
+    <span class="intro-ring r1"></span><span class="intro-ring r2"></span><span class="intro-ring r3"></span>
     <div class="intro-icon-wrap"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" class="app-logo-svg"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient><radialGradient id="lgGlow" cx="0.25" cy="0.12" r="0.75"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="120" fill="url(#lgBg)"/><rect width="512" height="512" rx="120" fill="url(#lgGlow)"/><path d="M150 66 L362 66 L404 200 L108 200 Z" fill="#c2410c"/><path d="M172 89 L340 89 L372 186 L140 186 Z" fill="#fffbeb" fill-opacity="0.95"/><rect x="86" y="176" width="340" height="190" rx="52" fill="#f97316"/><rect x="112" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="324" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="202" y="243" width="108" height="30" rx="12" fill="#c2410c"/><rect x="138" y="396" width="236" height="66" rx="20" fill="#22d3ee"/><g fill="#0f172a"><rect x="168" y="416" width="30" height="26" rx="6"/><rect x="210" y="416" width="22" height="26" rx="6"/><rect x="244" y="416" width="34" height="26" rx="6"/><rect x="290" y="416" width="26" height="26" rx="6"/><rect x="328" y="416" width="30" height="26" rx="6"/></g></svg></div>
+    </div>
     <div class="intro-badge">Seacon SBK &bull; Parking Management</div>
-    <h1 class="intro-title">CAR DATABASE</h1>
+    <div class="intro-title-wrap">
+      <h1 class="intro-title">CAR DATABASE</h1>
+      <span class="intro-title-sweep" aria-hidden="true"></span>
+    </div>
     <p class="intro-subtitle">&#xE23;&#xE30;&#xE1A;&#xE1A;&#xE08;&#xE31;&#xE14;&#xE01;&#xE32;&#xE23;&#xE17;&#xE30;&#xE40;&#xE1A;&#xE35;&#xE22;&#xE19;&#xE23;&#xE16; &mdash; Full Edition</p>
     <div class="intro-stats">
       <div class="intro-stat">
@@ -1540,6 +1942,9 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
       <div class="intro-loader-track">
         <div class="intro-loader-bar" id="introBar"></div>
       </div>
+      <div class="intro-loader-meta">
+        <span class="intro-loader-pct" id="introPct">0%</span>
+      </div>
       <div class="intro-loader-label" id="introStatus">&#xE01;&#xE33;&#xE25;&#xE31;&#xE07;&#xE42;&#xE2B;&#xE25;&#xE14;&#xE02;&#xE49;&#xE2D;&#xE21;&#xE39;&#xE25;...</div>
     </div>
     <button class="intro-enter-btn" id="introEnterBtn" onclick="enterApp()">
@@ -1551,15 +1956,27 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
       <div class="intro-dot"></div>
     </div>
   </div>
-  <div class="intro-version">V20 PROFESSIONAL EDITION &bull; SEACON SBK</div>
+  <div class="intro-version">V34 PROFESSIONAL EDITION &bull; SEACON SBK</div>
 </div>
 
 
-<!-- BG Orbs -->
-<div class="bg-orbs">
+<!-- ===== V34: ชั้นพื้นหลังแดชบอร์ด =====
+     แยกเป็นชั้นย่อยแทนก้อนเดียว เพื่อให้ปรับน้ำหนักแต่ละชั้นแยกกันได้
+     ระหว่างโหมดสว่าง (ต้องจางมากเพื่อไม่กินความคมของตัวอักษร)
+     กับโหมดมืด (เพิ่มน้ำหนักได้ เพราะพื้นเข้มกลบแสงไว้อยู่แล้ว)
+     ทุกชั้นเป็น position:fixed + pointer-events:none จึงไม่กระทบการคลิกหรือเลย์เอาต์ -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="bg-aurora">
+    <span class="au a1"></span><span class="au a2"></span>
+    <span class="au a3"></span><span class="au a4"></span>
+  </div>
+  <div class="bg-floor"></div>
+  <div class="bg-sweep"></div>
   <div class="orb orb1"></div>
   <div class="orb orb2"></div>
   <div class="orb orb3"></div>
+  <div class="bg-topglow"></div>
+  <div class="bg-grain"></div>
 </div>
 
 <!-- Toast Container -->
@@ -1585,7 +2002,7 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
     <div class="header-left">
       <span class="header-icon">🏎️</span>
       <div>
-        <h1 class="main-title" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap"><svg class="header-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgBgHeader" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient><radialGradient id="lgGlowHeader" cx="0.25" cy="0.12" r="0.75"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="120" fill="url(#lgBgHeader)"/><rect width="512" height="512" rx="120" fill="url(#lgGlowHeader)"/><path d="M150 66 L362 66 L404 200 L108 200 Z" fill="#c2410c"/><path d="M172 89 L340 89 L372 186 L140 186 Z" fill="#fffbeb" fill-opacity="0.95"/><rect x="86" y="176" width="340" height="190" rx="52" fill="#f97316"/><rect x="112" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="324" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="202" y="243" width="108" height="30" rx="12" fill="#c2410c"/><rect x="138" y="396" width="236" height="66" rx="20" fill="#22d3ee"/><g fill="#0f172a"><rect x="168" y="416" width="30" height="26" rx="6"/><rect x="210" y="416" width="22" height="26" rx="6"/><rect x="244" y="416" width="34" height="26" rx="6"/><rect x="290" y="416" width="26" height="26" rx="6"/><rect x="328" y="416" width="30" height="26" rx="6"/></g></svg><span>Car Database V33 - Professional Edition</span></h1>
+        <h1 class="main-title" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap"><svg class="header-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgBgHeader" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#4338ca"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient><radialGradient id="lgGlowHeader" cx="0.25" cy="0.12" r="0.75"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="120" fill="url(#lgBgHeader)"/><rect width="512" height="512" rx="120" fill="url(#lgGlowHeader)"/><path d="M150 66 L362 66 L404 200 L108 200 Z" fill="#c2410c"/><path d="M172 89 L340 89 L372 186 L140 186 Z" fill="#fffbeb" fill-opacity="0.95"/><rect x="86" y="176" width="340" height="190" rx="52" fill="#f97316"/><rect x="112" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="324" y="238" width="76" height="40" rx="20" fill="#fffbeb"/><rect x="202" y="243" width="108" height="30" rx="12" fill="#c2410c"/><rect x="138" y="396" width="236" height="66" rx="20" fill="#22d3ee"/><g fill="#0f172a"><rect x="168" y="416" width="30" height="26" rx="6"/><rect x="210" y="416" width="22" height="26" rx="6"/><rect x="244" y="416" width="34" height="26" rx="6"/><rect x="290" y="416" width="26" height="26" rx="6"/><rect x="328" y="416" width="30" height="26" rx="6"/></g></svg><span>Car Database V34 - Professional Edition</span></h1>
         <div class="title-sub">ระบบจัดการทะเบียนรถ • Seacon SBK</div>
       </div>
     </div>
@@ -1829,11 +2246,11 @@ button, .kpi-card, .cmd-tab, .cmd-chip, a, .btn-action, th.sortable{
           <label>ยี่ห้อ</label>
           <select id="inBrand" onchange="updateModelOptions()">
             <option value="">-- เลือกยี่ห้อ --</option>
-            <optgroup label="🇯🇵 ญี่ปุ่น"><option>Toyota</option><option>Honda</option><option>Isuzu</option><option>Mitsubishi</option><option>Nissan</option><option>Mazda</option><option>Suzuki</option><option>Subaru</option><option>Lexus</option><option>Hino</option><option>Daihatsu</option></optgroup>
-            <optgroup label="🔋 EV / จีน"><option>BYD</option><option>MG</option><option>Avatr</option><option>Leapmotor</option><option>Deepal</option><option>Changan</option><option>Nevo</option><option>Neta</option><option>GWM</option><option>GWM Haval</option><option>GWM ORA</option><option>Ora</option><option>AION</option><option>GAC</option><option>Geely</option><option>Chery</option><option>Jaecoo</option><option>Omoda</option><option>Jetour</option><option>Zeekr</option><option>Zeekr Mix</option><option>XPeng</option><option>Denza</option><option>IM Motors</option><option>Hongqi</option><option>BAIC</option><option>Skywell</option><option>Lynk & Co</option><option>Seres</option><option>Aito</option><option>Voyah</option><option>Dongfeng</option><option>JAC</option><option>Tank</option><option>NIO</option><option>Li Auto</option><option>Xiaomi</option><option>iCaur</option><option>Lepas</option><option>Wuling</option><option>Riddara</option><option>Maxus</option><option>Great Wall</option><option>Chana</option><option>JMC</option><option>DFSK</option><option>Foton</option></optgroup>
-            <optgroup label="🇩🇪 ยุโรป"><option>Mercedes-Benz</option><option>BMW</option><option>Audi</option><option>Volkswagen</option><option>Volvo</option><option>Porsche</option><option>Mini</option><option>Smart</option><option>Peugeot</option><option>Land Rover</option><option>Jaguar</option><option>Renault</option><option>Cupra</option><option>Skoda</option><option>Opel</option><option>Fiat</option><option>Alfa Romeo</option><option>Citroen</option></optgroup>
+            <optgroup label="🇯🇵 ญี่ปุ่น"><option>Toyota</option><option>Honda</option><option>Isuzu</option><option>Mitsubishi</option><option>Nissan</option><option>Mazda</option><option>Suzuki</option><option>Subaru</option><option>Lexus</option><option>Hino</option><option>Daihatsu</option><option>Mitsuoka</option><option>Fuso</option><option>UD Trucks</option></optgroup>
+            <optgroup label="🔋 EV / จีน"><option>BYD</option><option>MG</option><option>Avatr</option><option>Leapmotor</option><option>Deepal</option><option>Changan</option><option>Nevo</option><option>Neta</option><option>GWM</option><option>GWM Haval</option><option>GWM ORA</option><option>Ora</option><option>AION</option><option>GAC</option><option>Geely</option><option>Chery</option><option>Jaecoo</option><option>Omoda</option><option>Jetour</option><option>Zeekr</option><option>Zeekr Mix</option><option>XPeng</option><option>Denza</option><option>IM Motors</option><option>Hongqi</option><option>BAIC</option><option>Skywell</option><option>Lynk & Co</option><option>Seres</option><option>Aito</option><option>Voyah</option><option>Dongfeng</option><option>JAC</option><option>Tank</option><option>NIO</option><option>Li Auto</option><option>Xiaomi</option><option>iCaur</option><option>Lepas</option><option>Wuling</option><option>Riddara</option><option>Maxus</option><option>Great Wall</option><option>Chana</option><option>JMC</option><option>DFSK</option><option>Foton</option><option>Luxgen</option><option>Forthing</option><option>Bestune</option><option>Roewe</option><option>Haima</option><option>Soueast</option><option>Kaiyi</option><option>Livan</option><option>Aiways</option><option>Wey</option><option>Jinbei</option><option>Shineray</option><option>Sinotruk</option><option>Shacman</option><option>Dayun</option></optgroup>
+            <optgroup label="🇩🇪 ยุโรป"><option>Mercedes-Benz</option><option>BMW</option><option>Audi</option><option>Volkswagen</option><option>Volvo</option><option>Porsche</option><option>Mini</option><option>Smart</option><option>Peugeot</option><option>Land Rover</option><option>Jaguar</option><option>Renault</option><option>Cupra</option><option>Skoda</option><option>Opel</option><option>Fiat</option><option>Alfa Romeo</option><option>Citroen</option><option>Polestar</option><option>INEOS</option><option>Scania</option><option>Volvo Trucks</option><option>MAN</option></optgroup>
             <optgroup label="🏎️ Luxury"><option>Ferrari</option><option>Lamborghini</option><option>Maserati</option><option>Bentley</option><option>Rolls-Royce</option><option>Aston Martin</option><option>McLaren</option><option>Lotus</option></optgroup>
-            <optgroup label="🇺🇸 / 🇰🇷 / อื่นๆ"><option>Ford</option><option>Tesla</option><option>Chevrolet</option><option>Jeep</option><option>Cadillac</option><option>Rivian</option><option>Hyundai</option><option>Kia</option><option>SsangYong</option><option>Tata</option><option>Mahindra</option><option>Proton</option><option>Naza</option><option>Holden</option><option>Thairung</option><option>Volt</option><option>Mine Mobility</option><option>Rely</option><option>Aion</option></optgroup>
+            <optgroup label="🇺🇸 / 🇰🇷 / อื่นๆ"><option>Ford</option><option>Tesla</option><option>Chevrolet</option><option>Jeep</option><option>Cadillac</option><option>Rivian</option><option>Hyundai</option><option>Kia</option><option>SsangYong</option><option>Tata</option><option>Mahindra</option><option>Proton</option><option>Naza</option><option>Holden</option><option>Thairung</option><option>Volt</option><option>Mine Mobility</option><option>Rely</option><option>Aion</option><option>RAM</option><option>GMC</option><option>Thaco</option></optgroup>
             <optgroup label="🚗 อื่นๆ"><option>GWM (Haval)</option><option>ORA</option></optgroup>
             <option value="อื่นๆ">อื่นๆ</option>
           </select>
@@ -22438,6 +22855,11 @@ const TH_MONTH_ABBR = {
   'ม.ค.':0,'ก.พ.':1,'มี.ค.':2,'เม.ย.':3,'พ.ค.':4,'มิ.ย.':5,
   'ก.ค.':6,'ส.ค.':7,'ก.ย.':8,'ต.ค.':9,'พ.ย.':10,'ธ.ค.':11
 };
+/* V34: ชื่อเดือนแบบเต็ม สำหรับวันที่ที่พิมพ์มือ เช่น "1 เมษายน 2568" */
+const TH_MONTH_FULL = {
+  'มกราคม':0,'กุมภาพันธ์':1,'มีนาคม':2,'เมษายน':3,'พฤษภาคม':4,'มิถุนายน':5,
+  'กรกฎาคม':6,'สิงหาคม':7,'กันยายน':8,'ตุลาคม':9,'พฤศจิกายน':10,'ธันวาคม':11
+};
 
 function parseThaiDateText(v){
   const s = String(v == null ? '' : v).trim();
@@ -22456,10 +22878,27 @@ function parseThaiDateText(v){
     return (d.getFullYear() === year && d.getMonth() === mon && d.getDate() === day) ? d : null;
   }
 
+  /* V34: วัน/เดือน/ปี ที่ปีเป็น 2 หลัก เช่น "26/04/69"
+     เดิมบังคับปี 4 หลัก จึงตกไปทั้งกลุ่ม ทำให้รายงานรายวัน/รายสัปดาห์นับไม่ครบ
+     ตีความ 69 เป็น พ.ศ.2569 เพราะข้อมูลชุดนี้เริ่มบันทึกปี 2568-2569 */
+  const m1b = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2})\s*$/);
+  if(m1b){
+    const day = Number(m1b[1]), mon = Number(m1b[2]) - 1;
+    const year = 2500 + Number(m1b[3]) - 543;
+    if(mon >= 0 && mon <= 11 && day >= 1 && day <= 31 && year >= 2020 && year <= 2100){
+      const d = new Date(year, mon, day);
+      if(d.getFullYear() === year && d.getMonth() === mon && d.getDate() === day) return d;
+    }
+    return null;
+  }
+
   /* รูปแบบ เดือนย่อไทย-ปี 2 หลัก เช่น "พ.ค.-69" หรือ "เม.ย.\t-69"
      ต้องใช้ช่วง [ก-๙] ไม่ใช่ [ก-ฮ] เพราะชื่อเดือนอย่าง "เม.ย." ขึ้นต้นด้วยสระเ
      ซึ่งอยู่นอกช่วงพยัญชนะ ทำให้จับไม่ได้ทั้งกลุ่ม (พบตอนทดสอบว่าตกไป 68 รายการ) */
-  const m2 = s.match(/^([ก-๙.]{2,8})\s*[-\s]\s*(\d{2})$/);
+  /* V34: ทำตัวคั่นเป็นตัวเลือก เพราะข้อมูลจริงเขียนติดกันเป็นส่วนใหญ่ ("พ.ค.69")
+     เดิมบังคับต้องมี - หรือเว้นวรรค จึงตกไปราว 415 แถว = กลุ่มที่ใหญ่ที่สุดที่พาร์สไม่ได้
+     ค่าที่ไม่ใช่ชื่อเดือน เช่น "ปี.69" จะไม่ผ่านตาราง TH_MONTH_ABBR อยู่แล้ว จึงยังปลอดภัย */
+  const m2 = s.match(/^([ก-๙.]{2,8})\s*[-\s]?\s*(\d{2})$/);
   if(m2){
     const key = m2[1].replace(/\s/g,'');
     if(TH_MONTH_ABBR[key] !== undefined){
@@ -22467,6 +22906,40 @@ function parseThaiDateText(v){
       if(year >= 2020 && year <= 2100) return new Date(year, TH_MONTH_ABBR[key], 1);
     }
   }
+
+  /* V34: "1 เม.ย. 2568" / "1 เมษายน 2568" — รูปแบบที่คนพิมพ์มือบ่อยที่สุด
+     ยังไม่พบในข้อมูลชุดนี้ แต่รองรับไว้เพราะฟอร์มเปิดให้พิมพ์อิสระ
+     ถ้าไม่รองรับ แถวที่พิมพ์แบบนี้ในอนาคตจะหายจากรายงานโดยไม่มีสัญญาณเตือน */
+  const m3 = s.match(/^(\d{1,2})\s+([ก-๙.]{2,12})\s+(\d{2}|\d{4})\s*$/);
+  if(m3){
+    const key = m3[2].replace(/\s/g,'');
+    let mon = TH_MONTH_ABBR[key];
+    if(mon === undefined) mon = TH_MONTH_FULL[key];
+    if(mon !== undefined){
+      const raw = Number(m3[3]);
+      const year = (m3[3].length === 2 ? 2500 + raw : toBuddhistYear(raw)) - 543;
+      const day = Number(m3[1]);
+      if(day >= 1 && day <= 31 && year >= 2020 && year <= 2100){
+        const d = new Date(year, mon, day);
+        if(d.getFullYear() === year && d.getMonth() === mon && d.getDate() === day) return d;
+      }
+    }
+    return null;
+  }
+
+  /* V34: รูปแบบ ISO "2026-03-15" — ที่ Google Sheets คืนมาเมื่อคอลัมน์ถูกตีความเป็นวันที่
+     ลำดับตัวเลขเป็น ปี-เดือน-วัน ไม่ใช่ วัน/เดือน/ปี จึงต้องแยกกฎออกมาชัดเจน */
+  const m4 = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m4){
+    const year = toBuddhistYear(m4[1]) - 543;
+    const mon = Number(m4[2]) - 1, day = Number(m4[3]);
+    if(mon >= 0 && mon <= 11 && day >= 1 && day <= 31 && year >= 2020 && year <= 2100){
+      const d = new Date(year, mon, day);
+      if(d.getFullYear() === year && d.getMonth() === mon && d.getDate() === day) return d;
+    }
+    return null;
+  }
+
   return null;
 }
 
@@ -22617,7 +23090,7 @@ function rptSeriesLegacy(period, anchor){
     cars.forEach(c => { const d = rptRecDate(c); if(d && d >= R.start && d < R.end) v++; });
     let x;
     if(period === 'day')        x = rptShortDate(R.start);
-    else if(period === 'week')  x = 'สัปดาห์<br>' + rptShortDate(R.start);
+    else if(period === 'week')  x = 'สัปดาห์<br/>' + rptShortDate(R.start);
     else if(period === 'month') x = TH_MONTHS[R.start.getMonth()];
     else                        x = String(rptBE(R.start.getFullYear()));
     out.push({ x, v });
@@ -23476,6 +23949,38 @@ const BRAND_MODELS = {
   'Ora': ['ORA Good Cat','ORA Good Cat GT','ORA 03','ORA 07'],
   'Aito': ['Aito M5','Aito M7','Aito M9'],
   'Zeekr Mix': ['Zeekr Mix'],
+
+  /* ===== V34: แบรนด์พรีเมียม / นำเข้า / เชิงพาณิชย์ ที่พบในไทยเพิ่มเติม =====
+     เลือกเฉพาะแบรนด์ที่มีผู้จำหน่ายหรือผู้นำเข้าอย่างเป็นทางการ/พบรถจดทะเบียนจริงในไทย
+     เพื่อไม่ให้ดรอปดาวน์ยาวเกินจำเป็นจนหาแบรนด์ที่ใช้บ่อยยากขึ้น */
+  'Polestar': ['Polestar 2','Polestar 3','Polestar 4','Polestar 5'],
+  'Mitsuoka': ['Mitsuoka Galue','Mitsuoka Galue 5','Mitsuoka Buddy','Mitsuoka Rock Star','Mitsuoka Himiko'],
+  'INEOS': ['INEOS Grenadier','INEOS Grenadier Quartermaster'],
+  'Luxgen': ['Luxgen U5','Luxgen U6','Luxgen U7','Luxgen M7'],
+  'Forthing': ['Forthing T5 Evo','Forthing Friday','Forthing U-Tour','Forthing Xinghai S7'],
+  'Bestune': ['Bestune T77','Bestune T99','Bestune B70','Bestune Xiaoma'],
+  'Roewe': ['Roewe RX5','Roewe i5','Roewe Marvel R','Roewe D5X'],
+  'Haima': ['Haima 7X','Haima 8S','Haima 6P'],
+  'Soueast': ['Soueast S06','Soueast S07','Soueast S09'],
+  'Kaiyi': ['Kaiyi E5','Kaiyi X3','Kaiyi X3 Pro'],
+  'Livan': ['Livan 7','Livan X3 Pro','Livan 9'],
+  'Aiways': ['Aiways U5','Aiways U6'],
+  'Wey': ['Wey 80','Wey Gaoshan','Wey Blue Mountain'],
+  'Jinbei': ['Jinbei Haise','Jinbei X30','Jinbei Grand Tiger'],
+  'Shineray': ['Shineray X30','Shineray T30','Shineray SWM G01'],
+  'RAM': ['RAM 1500','RAM 2500','RAM 3500','RAM TRX'],
+  'GMC': ['GMC Sierra','GMC Yukon','GMC Canyon'],
+
+  /* รถบรรทุก / รถเชิงพาณิชย์ ที่เข้า-ออกลานจอดเป็นประจำ (รถส่งของ ซัพพลายเออร์) */
+  'Fuso': ['Fuso Canter','Fuso Fighter','Fuso Super Great','Fuso FA','Fuso FI','Fuso FJ'],
+  'UD Trucks': ['UD Quester','UD Croner','UD Quon','UD Condor'],
+  'Scania': ['Scania P-Series','Scania G-Series','Scania R-Series'],
+  'Volvo Trucks': ['Volvo FH','Volvo FM','Volvo FMX','Volvo FE'],
+  'MAN': ['MAN TGS','MAN TGX','MAN TGM','MAN TGL'],
+  'Sinotruk': ['Sinotruk Howo','Sinotruk Sitrak'],
+  'Shacman': ['Shacman X3000','Shacman F3000','Shacman M3000'],
+  'Dayun': ['Dayun N8','Dayun Yuehu','Dayun N9'],
+  'Thaco': ['Thaco Forland','Thaco Ollin','Thaco Frontier'],
   'อื่นๆ': []
 };
 
@@ -23590,5 +24095,159 @@ window.addEventListener('DOMContentLoaded',()=>{
     <div class="rpt-scaler" id="reportPaper"></div>
   </div>
 </div>
+
+<script id="v34-motion-js">
+/* ==========================================================================
+   V34 MOTION CONTROLLER
+   แยกเป็นสคริปต์ก้อนท้ายสุดโดยเจตนา: ถ้าก้อนนี้พังด้วยเหตุใดก็ตาม
+   ตัวโปรแกรมหลักที่โหลดไปก่อนแล้วยังทำงานได้ครบทุกฟังก์ชัน
+   เป็นเพียงชั้นตกแต่ง ไม่ถือข้อมูลหรือ logic ธุรกิจใด ๆ
+   ========================================================================== */
+(function(){
+  'use strict';
+
+  /* ผู้ใช้ที่ตั้งค่าลดการเคลื่อนไหว (หรือเบราว์เซอร์เก่าที่ไม่รู้จัก matchMedia)
+     จะได้หน้าจอนิ่ง และหน้าเปิดสั้นลงเหลือ ~0.9 วินาที ไม่ต้องรอดูอนิเมชัน */
+  var REDUCED = false;
+  try{
+    REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }catch(e){ REDUCED = false; }
+
+  /* ---------- 1) ฝุ่นแสงบนหน้าเปิด ---------- */
+  function buildIntroDust(){
+    if(REDUCED) return;
+    var host = document.getElementById('introDust');
+    if(!host) return;
+    /* จำนวนชิ้นผูกกับความกว้างจอ: มือถือใช้น้อยลงเพื่อไม่ให้เครื่องรุ่นเก่ากระตุก */
+    var w = window.innerWidth || 1024;
+    var n = w < 520 ? 10 : (w < 1024 ? 16 : 24);
+    var frag = document.createDocumentFragment();
+    for(var i=0;i<n;i++){
+      var d = document.createElement('i');
+      d.style.setProperty('--x',   (Math.random()*100).toFixed(2)+'%');
+      d.style.setProperty('--s',   (2 + Math.random()*2.6).toFixed(1)+'px');
+      d.style.setProperty('--d',   (Math.random()*7).toFixed(2)+'s');
+      d.style.setProperty('--dur', (7 + Math.random()*7).toFixed(2)+'s');
+      d.style.setProperty('--drift', ((Math.random()*70)-35).toFixed(0)+'px');
+      frag.appendChild(d);
+    }
+    host.appendChild(frag);
+  }
+
+  /* ---------- 2) ตัวเลขเปอร์เซ็นต์ให้ตรงกับแถบความคืบหน้าที่เห็นจริง ----------
+     อ่านความกว้างจริงของแถบแทนการนับเวลาแยกกัน เพราะถ้านับเวลาคนละชุด
+     ตัวเลขจะเดินไม่ตรงกับแถบเมื่อเครื่องช้าหรือแท็บถูกพักไว้ */
+  function syncIntroPct(){
+    var pct = document.getElementById('introPct');
+    var bar = document.getElementById('introBar');
+    var track = bar && bar.parentElement;
+    if(!pct || !bar || !track) return;
+    if(REDUCED){ pct.textContent = '100%'; return; }
+    var stop = false;
+    var timer = setInterval(function(){
+      if(stop || !document.body.contains(pct)){ clearInterval(timer); return; }
+      var tw = track.getBoundingClientRect().width;
+      var bw = bar.getBoundingClientRect().width;
+      var v = tw > 0 ? Math.round(Math.min(100, (bw/tw)*100)) : 0;
+      pct.textContent = v + '%';
+      if(v >= 100){ stop = true; clearInterval(timer); }
+    }, 90);
+  }
+
+  /* ---------- 3) เผยเนื้อหาเมื่อเลื่อนถึง ----------
+     ใส่คลาสด้วย JS เท่านั้น ถ้า IntersectionObserver ไม่มี (เบราว์เซอร์เก่า)
+     จะไม่ใส่ .v34-reveal เลย เนื้อหาจึงแสดงเต็มตามปกติ — ปลอดภัยกว่าซ่อนด้วย CSS ไว้ก่อน */
+  var io = null;
+  function setupReveal(){
+    if(REDUCED || !('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        en.target.classList.add('in');
+        /* กราฟ: สั่งงอกแท่งตอนที่มองเห็นจริง จะได้เห็นอนิเมชันไม่ใช่พลาดไปแล้ว */
+        var charts = en.target.querySelectorAll ? en.target.querySelectorAll('.chart-wrap') : [];
+        for(var i=0;i<charts.length;i++) charts[i].classList.add('grow');
+        if(en.target.classList.contains('chart-wrap')) en.target.classList.add('grow');
+        io.unobserve(en.target);
+      });
+    }, { threshold:0.08, rootMargin:'0px 0px -6% 0px' });
+    observeAll();
+  }
+  function observeAll(){
+    if(!io) return;
+    var sel = '.card-form, .table-section, .chart-wrap, .kpi-wrap';
+    var nodes = document.querySelectorAll(sel);
+    for(var i=0;i<nodes.length;i++){
+      var el = nodes[i];
+      if(el.dataset && el.dataset.v34seen) continue;
+      /* การ์ด KPI มีอนิเมชันเข้าของตัวเองอยู่แล้ว ไม่ซ้อนอีกชั้นให้กระตุก */
+      if(el.classList.contains('kpi-wrap')){
+        if(el.dataset) el.dataset.v34seen = '1';
+        continue;
+      }
+      if(el.dataset) el.dataset.v34seen = '1';
+      el.classList.add('v34-reveal');
+      io.observe(el);
+    }
+  }
+
+  /* ---------- 4) ผูกเข้ากับจังหวะเปิดแอป ----------
+     ห่อ enterApp เดิมไว้ ไม่แก้ตัวฟังก์ชัน เพื่อให้ปุ่ม/ตัวจับเวลา/การแตะจอ
+     ที่เรียก enterApp อยู่แล้วทุกทางได้พฤติกรรมใหม่เหมือนกันหมด */
+  function hookEnter(){
+    if(typeof window.enterApp !== 'function') return;
+    var original = window.enterApp;
+    var done = false;
+    window.enterApp = function(){
+      var r = original.apply(this, arguments);
+      if(done) return r;
+      done = true;
+      document.body.classList.add('app-entered');
+      /* รอให้ม่านเปิดจบก่อนจึงเริ่มจับการเลื่อน ไม่ให้สองอนิเมชันชนกัน */
+      setTimeout(function(){
+        try{ setupReveal(); }catch(e){ console.warn('V34 reveal:', e && e.message); }
+      }, REDUCED ? 0 : 720);
+      return r;
+    };
+  }
+
+  /* ---------- 5) เนื้อหาที่ถูกวาดใหม่ภายหลัง (เปลี่ยนหน้า/กรอง/ซิงก์) ----------
+     MutationObserver ตัวเดียวกวาดหาบล็อกใหม่แบบหน่วงรวบ (debounce)
+     ถูกกว่าการไปแก้ทุกฟังก์ชันที่ render แล้วเสี่ยงลืมจุดใดจุดหนึ่ง */
+  function watchNewContent(){
+    if(REDUCED || !('MutationObserver' in window)) return;
+    var t = null;
+    var mo = new MutationObserver(function(){
+      if(t) clearTimeout(t);
+      t = setTimeout(function(){ try{ observeAll(); }catch(e){} }, 220);
+    });
+    mo.observe(document.body, { childList:true, subtree:true });
+  }
+
+  /* ---------- 6) หน้าเปิดสั้นลงสำหรับผู้ใช้ที่ลดการเคลื่อนไหว ---------- */
+  function shortenIntroIfReduced(){
+    if(!REDUCED) return;
+    if(typeof window.enterApp === 'function') setTimeout(window.enterApp, 900);
+  }
+
+  function boot(){
+    try{ buildIntroDust(); }catch(e){ console.warn('V34 dust:', e && e.message); }
+    try{ syncIntroPct(); }catch(e){ console.warn('V34 pct:', e && e.message); }
+    try{ hookEnter(); }catch(e){ console.warn('V34 hook:', e && e.message); }
+    try{ watchNewContent(); }catch(e){ console.warn('V34 watch:', e && e.message); }
+    try{ shortenIntroIfReduced(); }catch(e){}
+    /* กันกรณีผู้ใช้ข้ามหน้าเปิดไปก่อนที่ hook จะทำงาน (กดเร็วมาก)
+       ถ้าหน้า intro ถูกซ่อนไปแล้ว ให้เริ่มระบบเผยเนื้อหาเลย */
+    var intro = document.getElementById('introScreen');
+    if(!intro || intro.style.display === 'none' || intro.classList.contains('fade-out')){
+      document.body.classList.add('app-entered');
+      setTimeout(function(){ try{ setupReveal(); }catch(e){} }, 60);
+    }
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 </body>
 </html>
