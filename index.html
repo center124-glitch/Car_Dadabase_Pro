@@ -1759,6 +1759,262 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
 }
 @media print{.bg-orbs,.ex-view{display:none !important}}
 </style>
+<style id="v37-dash">
+/* ==========================================================================
+   แดชบอร์ด: ระบบสีเดียวกับโลโก้ (ม่วงเป็นสีหลัก) สีอื่นใช้บอกความหมายเท่านั้น
+   ========================================================================== */
+:root{
+  --primary:#6d28d9;--primary-dark:#5b21b6;--primary-glow:rgba(109,40,217,.22);
+  --text-main:#1f1b3a;--text-sub:#5b5876;--text-label:#4c1d95;
+  --border:#e3ddf6;--border-soft:#eeeaf9;--table-head-bg:#f6f3ff;--table-row-hover:#f3efff;
+  --input-border:#cdc3ec;--shadow-md:0 10px 30px -14px rgba(60,30,130,.35);
+}
+[data-theme="dark"]{
+  --primary:#7c3aed;--primary-dark:#6d28d9;--primary-glow:rgba(167,139,250,.28);
+  --text-main:#f0eefc;--text-sub:#b3b0cf;--text-label:#cfc3ff;
+  --bg-card:#1f2138;--border:#3a3b5e;--border-soft:#2e3050;--table-head-bg:#292b48;--table-row-hover:#2b2d4d;
+  --input-bg:#272945;--input-border:#4d4f7c;
+}
+.ico{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .ico{width:22px;height:22px}
+.theme-toggle:hover{transform:none;filter:brightness(1.12)}
+
+/* ---------- แถบเมนู: ปุ่มหลักหนึ่งปุ่ม ที่เหลือเป็นเมนูเรียบ ---------- */
+.cmd-bar{padding:10px 12px;border-color:var(--border);box-shadow:var(--shadow-md);margin-bottom:18px}
+.cmd-bar::before{display:none}
+.cmd-top{gap:10px 16px}
+.cmd-tabs{gap:6px}
+.cmd-tab,.cmd-tab[data-panel]{flex:0 1 auto;min-height:46px;padding:0 15px 0 8px;gap:10px;border-radius:13px;font-size:.92rem;font-weight:700;letter-spacing:0;
+  background:transparent;color:var(--text-main);box-shadow:none;filter:none}
+.cmd-tab::after{display:none}
+.cmd-tab .tile{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--t)}
+.cmd-tab .tile .ico{width:18px;height:18px}
+.cmd-tab[data-panel="pnlSheet"]{--t:#15803d}.cmd-tab[data-panel="pnlCloud"]{--t:#0369a1}
+.cmd-tab[data-panel="pnlReport"]{--t:#c2410c}.cmd-tab[data-panel="pnlData"]{--t:#6d28d9}
+@media(hover:hover){.cmd-tab:hover{transform:none;box-shadow:none;background:var(--table-row-hover)}}
+.cmd-tab.active{background:var(--table-head-bg);box-shadow:inset 0 0 0 1.5px var(--primary);filter:none}
+.cmd-tab#tabForm{padding:0 20px 0 14px;color:#fff;background:linear-gradient(105deg,#4338ca,#8b2fe0 55%,#c0267a);box-shadow:0 8px 18px -8px #8b2fe0}
+@media(hover:hover){.cmd-tab#tabForm:hover{filter:brightness(1.1);background:linear-gradient(105deg,#4338ca,#8b2fe0 55%,#c0267a)}}
+.cmd-status{gap:4px 16px;font-size:.82rem;opacity:1;flex:1 1 300px;justify-content:flex-end}
+.cmd-chip{padding:0;border:0;background:none;color:var(--text-sub);font-size:.82rem;max-width:236px}
+[data-theme="dark"] .cmd-chip,[data-theme="dark"] .cmd-chip:hover{background:none}
+@media(hover:hover){.cmd-chip:hover{transform:none}}
+.cmd-panel .cmd-chip{padding:8px 14px;background:var(--table-head-bg);color:var(--text-main)}
+.led{width:9px;height:9px}
+.cmd-panel,[data-theme="dark"] .cmd-panel{background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 6px 6px;margin-top:10px}
+.cmd-panel h4{font-size:1.02rem}
+.cmd-hint{font-size:.84rem;opacity:1;color:var(--text-sub)}
+.cmd-field label{font-size:.84rem;opacity:1;text-transform:none}
+.cmd-field input,.cmd-field select{border-color:var(--input-border)}
+.btn-action{min-height:44px;padding:0 18px;border:1.5px solid transparent;font-size:.9rem;color:#fff;background:var(--primary);box-shadow:none}
+.btn-action::before,.btn-action::after{display:none}
+.btn-action.alt{background:var(--bg-card);color:var(--text-main);border-color:var(--input-border)}
+.btn-action.danger{background:var(--bg-card);color:#b91c1c;border-color:#e9a3a3}
+[data-theme="dark"] .btn-action.danger{color:#fca5a5;border-color:#7f3b45}
+@media(hover:hover){.btn-action:hover{transform:none;filter:brightness(1.1);box-shadow:none}.btn-action.alt:hover{background:var(--table-row-hover);filter:none}.btn-action.danger:hover{background:#b91c1c;color:#fff;filter:none}}
+
+/* ---------- การ์ดสรุปยอด ----------
+   วงแหวนรอบไอคอน = สัดส่วนจริงของทั้งหมด (เดิมแถบเทียบกับกลุ่มที่มากสุด จึงเต็มทั้งที่มีแค่ 45.9%) */
+.kpi-wrap{gap:14px;margin-bottom:20px}
+.kpi-grid{gap:12px}
+.kpi-card{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;align-items:center;gap:2px 8px;min-height:128px;padding:14px 14px 13px 16px;border-radius:22px;border:1px solid var(--cb);isolation:isolate;
+  background:var(--cl);
+  background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--cl) 38%,#fff) 0%,var(--cl) 58%,color-mix(in srgb,var(--c) 26%,var(--cl)) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 26px -18px var(--c);
+  transition:transform .28s cubic-bezier(.2,1.2,.4,1),box-shadow .28s ease}
+.kpi-card::before,.kpi-card::after{display:none}
+@media(min-width:520px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:760px){.kpi-grid{grid-template-columns:repeat(5,1fr)}}
+.kpi-card .c-label{grid-column:1/-1;margin:0;font-size:.94rem;font-weight:700;color:var(--ct);line-height:1.35}
+.kpi-card .c-value{grid-column:1;font-size:2.15rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.kpi-card .c-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.82rem;font-weight:600;color:var(--ct);position:relative}
+.kpi-card .c-pct{margin:0;font-size:inherit;font-weight:800;color:inherit}
+.kpi-card .c-new{padding:1px 8px;border-radius:99px;background:var(--ct);color:#fff;font-size:.76rem;font-weight:700}
+.kpi-card .c-new:empty{display:none}
+.c-ring{position:relative;width:54px;height:54px;display:grid;place-items:center}
+.c-ring svg.rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rg circle{fill:none;stroke-width:4.5}
+.c-ring .bg{stroke:color-mix(in srgb,var(--c) 20%,transparent)}
+.c-ring .fg{stroke:var(--c);stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
+.kpi-card .c-ic{display:grid;place-items:center;position:relative;width:38px;height:38px;border-radius:50%;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c))}
+.kpi-card .c-ic .ico{width:20px;height:20px}
+@media(hover:hover){
+  .kpi-card:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 24px 34px -18px var(--c);border-color:var(--c)}
+}
+@media(hover:hover){.kpi-card .c-ic{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}.kpi-card:hover .c-ic{transform:scale(1.12) rotate(-6deg)}}
+.kpi-card:active{transform:scale(.98)}
+.kpi-card.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c),0 18px 30px -16px var(--c)}
+.kpi-card.on .c-foot::after{content:'กำลังดู';margin-left:auto;padding:1px 9px;border-radius:99px;background:var(--c);color:#fff;font-size:.76rem;font-weight:700}
+[data-theme="dark"] .kpi-card{border-color:var(--cdb);
+  background:linear-gradient(150deg,var(--cd),rgba(0,0,0,0) 130%),linear-gradient(var(--cd),var(--cd)),var(--bg-card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 30px -18px var(--c)}
+[data-theme="dark"] .kpi-card .c-foot,[data-theme="dark"] .kpi-card .c-pct{color:var(--cdl)}
+[data-theme="dark"] .kpi-card .c-new{background:var(--cdl);color:#14142a}
+[data-theme="dark"] .c-ring .bg{stroke:rgba(255,255,255,.16)}[data-theme="dark"] .c-ring .fg{stroke:var(--cdl)}
+[data-theme="dark"] .kpi-card .c-ic{background:rgba(255,255,255,.13);color:var(--cdl)}
+[data-theme="dark"] .kpi-card.on{box-shadow:0 0 0 3px var(--cdl),0 18px 30px -16px var(--c)}
+[data-theme="dark"] .kpi-card.on .c-foot::after{background:var(--cdl);color:#14142a}
+
+/* มีป้ายเมื่อไหร่ย่อข้อความแทน การ์ดจะไม่สูงขึ้นจนทั้งแถวขยับ */
+.kpi-card .c-foot{flex-wrap:nowrap;white-space:nowrap}
+.kpi-card.on .sfx,.c-foot:has(.c-new:not(:empty)) .sfx{display:none}
+.kpi-card.on .c-foot:has(.c-new:not(:empty))::after{display:none}
+
+/* การ์ดยอดรวม */
+.kpi-hero{padding:20px 22px;border-radius:24px;justify-content:space-between;gap:12px;isolation:isolate;
+  background:radial-gradient(120% 90% at 100% 0%,#f472b6 0%,rgba(244,114,182,0) 52%),linear-gradient(150deg,#3730a3 0%,#6d28d9 52%,#a21caf 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 36px -20px #6d28d9}
+.kpi-hero::after{display:none}
+.kpi-hero .h-car{position:absolute;right:-20px;top:-6px;width:150px;color:#fff;opacity:.17;z-index:-1;stroke-width:1.2;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
+.kpi-hero .h-label{font-size:.98rem;font-weight:700;display:block}
+.kpi-hero .h-value{font-size:3.3rem;line-height:1.05;margin:2px 0 0;display:inline-block}
+.kpi-hero .h-unit{font-size:1.02rem;font-weight:700;margin-left:8px}
+/* แถบสัดส่วนทุกประเภท เรียงและใช้สีเดียวกับการ์ดด้านข้าง */
+.h-mix{display:flex;gap:2px;height:12px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.2)}
+.h-mix i{display:block;min-width:0;background:var(--m);transition:flex-grow .9s cubic-bezier(.2,.8,.2,1)}
+.kpi-hero .h-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;border:0;font-size:.8rem}
+.kpi-hero .h-meta span{padding:7px 10px 8px;border-radius:13px;background:rgba(20,8,70,.34);white-space:nowrap}
+.kpi-hero .h-meta b{font-size:1.16rem;line-height:1.25}
+@media(min-width:1240px){.kpi-wrap{grid-template-columns:310px 1fr}}
+@media(min-width:760px) and (max-width:1239px){
+  .kpi-wrap{grid-template-columns:1fr}
+  .kpi-card{padding:12px 11px 11px 13px;min-height:116px}
+  .kpi-card .c-value{font-size:1.6rem}.kpi-card .c-label{font-size:.84rem}.kpi-card .c-foot{font-size:.78rem}
+  .c-ring{width:42px;height:42px}.kpi-card .c-ic{width:29px;height:29px}.kpi-card .c-ic .ico{width:16px;height:16px}
+  .kpi-hero .h-meta{justify-content:stretch;gap:8px}
+}
+@media(max-width:480px){
+  .kpi-grid{gap:10px}
+  .kpi-card{padding:12px 11px 11px 13px;min-height:118px;border-radius:19px}
+  .kpi-card .c-value{font-size:1.85rem}.kpi-card .c-label{font-size:.88rem}
+  .c-ring{width:46px;height:46px}.kpi-card .c-ic{width:32px;height:32px}.kpi-card .c-ic .ico{width:17px;height:17px}
+  .kpi-hero .h-value{font-size:3rem}
+}
+
+/* ---------- ภาพรวม ---------- */
+.ins{border-color:var(--border);box-shadow:var(--shadow-md);padding:18px 20px;border-radius:20px}
+.ins-head h2{font-size:1.14rem}
+.ins-box h3{font-size:.92rem}
+.ins-row{font-size:.88rem;padding:4px 0}
+.ins-row u{height:13px}
+
+/* ---------- ตารางทะเบียนรถ ---------- */
+.table-section{border-radius:20px;border-color:var(--border);animation:none;box-shadow:var(--shadow-md);overflow:clip}
+.table-top-bar{padding:14px 16px;background:var(--bg-card);border-bottom:0}
+.tb-title{font-size:1.14rem;font-weight:800;margin:0 6px 0 2px}
+.search-wrap{flex:3 1 260px}
+.search-wrap input{min-height:46px;padding-left:44px;border-radius:13px}
+#searchBox,#filterType{min-height:46px;border-radius:13px}
+[data-theme="dark"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 6 5-6' fill='none' stroke='%23b3b0cf' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.filter-select-wrap{flex:1 1 170px}
+.search-icon{left:14px;display:grid;color:var(--text-sub)}
+#mSort{display:none}
+.table-top-bar .ex-mini{min-height:46px;border-color:var(--input-border);border-radius:13px;display:inline-flex;align-items:center;gap:8px}
+.tb-act{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 12px;font-size:.88rem;color:var(--text-sub)}
+.tb-act.show{display:flex}
+.tb-act button{min-height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:99px;font:inherit;font-weight:700;cursor:pointer;background:#ede9fe;color:#4c1d95}
+[data-theme="dark"] .tb-act button{background:#43347d;color:#ede9fe}
+.tb-act button .ico{width:14px;height:14px;stroke-width:2.6}
+.pg-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px 16px;border-top:1px solid var(--border);color:var(--text-sub);font-size:.88rem}
+.pg-bar b{color:var(--text-main)}
+.pg-btns{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.pg-btns .page-btn{min-width:38px;height:38px;font-size:.88rem;border-radius:10px}
+.page-btn:hover{transform:none}
+.scroll-hint{display:none !important}
+.table-wrapper::after{display:none}
+.table-wrapper thead th,.table-section thead th{padding:12px 11px;font-size:.84rem;letter-spacing:0;color:var(--text-label);background:var(--table-head-bg);backdrop-filter:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.table-wrapper tbody td{padding:8px 11px;font-size:.9rem}
+.table-wrapper tbody tr:nth-child(even){background:transparent}
+.table-wrapper tbody tr:last-child td{border-bottom:0}
+tbody tr.editing-row td{background:#ede9fe !important;border-left:0}
+[data-theme="dark"] tbody tr.editing-row td{background:#3b2f6e !important}
+.type-badge{font-size:.8rem;padding:3px 11px}
+.type-shop{background:#dcfce7}
+.level-badge{font-size:.8rem;padding:3px 10px;color:#4338ca}
+/* ป้ายทะเบียนแบบป้ายไทยจริง: พื้นขาว ตัวดำ ขอบมน */
+.plate-badge,[data-theme="dark"] .plate-badge{font-family:inherit;font-size:.95rem;font-weight:800;letter-spacing:.02em;padding:3px 11px;border-radius:7px;color:#111827;background:#fff;border:2px solid #374151;box-shadow:none}
+[data-theme="dark"] .plate-badge{border-color:#cbd5e1;background:#f8fafc}
+.plate-badge:hover{box-shadow:none}
+.sw{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(100,100,130,.55)}
+td.col-color{white-space:nowrap}
+.tel{color:inherit;text-decoration:none;white-space:nowrap}
+@media(hover:hover){.tel:hover{color:var(--primary);text-decoration:underline}}
+.btn-icon{width:38px;height:38px;border-radius:10px;background:transparent}
+.btn-icon .ico{width:18px;height:18px}
+.btn-edit{color:#4338ca}.btn-del{color:#b91c1c}
+[data-theme="dark"] .btn-edit{color:#a5b4fc}[data-theme="dark"] .btn-del{color:#fca5a5}
+.btn-edit:hover{background:#4338ca;transform:none;box-shadow:none}.btn-del:hover{background:#b91c1c;transform:none;box-shadow:none}
+/* จอกว้างพอ: ไม่ใช้กล่องเลื่อน หัวตารางจึงเกาะขอบบนจอได้จริงเมื่อเลื่อนหน้า */
+@media(min-width:1240px){.table-wrapper{overflow:visible}.table-section thead th{z-index:5}}
+
+th.sortable:hover,th.sort-asc,th.sort-desc{background:#ece5ff !important}
+[data-theme="dark"] th.sortable:hover,[data-theme="dark"] th.sort-asc,[data-theme="dark"] th.sort-desc{background:#38386a !important}
+th.sort-desc::after{color:var(--primary)}
+[data-theme="dark"] th.sort-asc::after,[data-theme="dark"] th.sort-desc::after{color:#c4b5fd}
+
+/* มือถือ: แต่ละคันเป็นการ์ด เห็นครบโดยไม่ต้องเลื่อนซ้ายขวา */
+@media(max-width:700px){
+  .tb-title{flex:1 1 100%}
+  .search-wrap{flex:1 1 100%}
+  .filter-select-wrap{flex:1 1 40%;min-width:0}
+  #mSort{display:block;flex:1 1 40%;width:auto;min-width:0;min-height:46px;border-radius:13px}
+  .table-top-bar .ex-mini{flex:1 1 100%;justify-content:center}
+  .pg-bar{justify-content:center;text-align:center}.pg-btns{gap:4px}.pg-btns .page-btn{min-width:32px;height:44px;padding:0}
+  .table-wrapper{overflow:visible}
+  .table-wrapper table{min-width:0;display:block}
+  .table-wrapper thead{display:none}
+  .table-wrapper tbody{display:grid;gap:10px;padding:10px 12px}
+  .table-wrapper tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;padding:13px 14px;border:1px solid var(--border);border-radius:16px;background:var(--bg-card) !important}
+  .table-wrapper tbody tr:has(.empty-state){display:block}
+  .table-wrapper tbody td,.table-wrapper tbody tr:hover td{display:block;padding:0;border:0;background:none;min-width:0}
+  .table-wrapper tbody td:empty{display:none !important}
+  td.d-plate{order:1}td.d-type{order:2;margin-left:auto}
+  td.d-name{order:3;flex:1 1 100%;font-size:1.02rem !important}
+  td.d-car{order:4}td.d-tel{order:6}
+  td.d-more{order:7;color:var(--text-sub)}td.d-act{order:9;margin-left:auto}
+  td.d-more.col-color{order:5;color:var(--text-main)}
+  td.d-more[data-l]::before{content:attr(data-l) ' '}
+  .plate-badge{font-size:1.06rem}
+  .btn-icon{width:44px;height:44px;border:1px solid var(--border)}
+  .table-wrapper .col-month,.table-wrapper .col-province,.table-wrapper .col-color{display:block}
+}
+
+/* ---------- ฟอร์ม ---------- */
+.form-section{border-radius:20px;margin-bottom:18px;box-shadow:none}
+.card-form{border:1px solid var(--border);border-radius:20px;padding:18px 20px 20px}
+.fm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fm-head h2{font-size:1.14rem;font-weight:800;margin:0;flex:1}
+.fm-head button{width:44px;height:44px;border:0;border-radius:12px;display:grid;place-items:center;cursor:pointer;background:var(--table-head-bg);color:var(--text-main)}
+.input-group label{font-size:.88rem;color:var(--text-main);text-transform:none;letter-spacing:0}
+.grid-form{gap:14px 16px}
+.grid-form input,.grid-form select{min-height:46px;font-size:.94rem;border-radius:12px;border-color:var(--input-border)}
+.cmd-field input:focus,.cmd-field select:focus,.grid-form input:focus,.grid-form select:focus,#searchBox:focus,#filterType:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn-save{min-height:48px;padding:0 26px;font-size:.95rem;border-radius:13px}
+.btn-save:hover{transform:none;box-shadow:none;filter:brightness(1.1)}
+#btnAdd,#btnUpdate{background:linear-gradient(105deg,#4338ca,#8b2fe0 55%,#c0267a);box-shadow:none}
+#btnCancel,#btnReset{background:var(--bg-card);color:var(--text-main);border:1.5px solid var(--input-border)}
+@media(max-width:560px){.btn-save{flex:1 1 100%}}
+
+@media(max-width:768px){
+  .cmd-tabs{gap:8px}
+  .cmd-tab,.cmd-tab[data-panel]{font-size:.88rem;justify-content:flex-start;padding:0 8px;border:1px solid var(--border)}
+  .cmd-tab#tabForm{grid-column:1/-1;justify-content:center;border:0;min-height:50px;font-size:.98rem}
+  .cmd-status{justify-content:flex-start;flex-direction:column;align-items:flex-start}
+  .cmd-chip,.cmd-chip>span:not(.led){max-width:100%;font-size:.82rem;white-space:normal}
+}
+@media(min-width:1101px) and (max-width:1380px){.cmd-tabs{flex:1 1 100%;flex-wrap:nowrap}.cmd-status{justify-content:flex-start;padding-left:4px}}
+@media(min-width:769px) and (max-width:1100px){
+  .cmd-tabs{flex-wrap:nowrap;flex:1 1 100%;justify-content:space-between}
+  .cmd-tab,.cmd-tab[data-panel]{font-size:.86rem;padding:0 9px 0 5px;gap:7px}.cmd-tab .tile{width:28px;height:28px}
+  .cmd-status{justify-content:flex-start}
+}
+@media(max-width:480px){.ins-head .ins-scope{order:3}.ins-toggle{margin-left:auto}}
+.search-icon{z-index:3}
+.cmd-field select{background:var(--input-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 6 5-6' fill='none' stroke='%238b7bc0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px}
+/* ช่องติ๊กต้องเห็นว่าติ๊กอยู่หรือไม่ (เดิมถูกตั้งค่าของช่องกรอกทับจนเป็นกล่องเปล่า) */
+#sheetAutoInput{appearance:auto;-webkit-appearance:auto;width:20px !important;height:20px !important;min-height:0;padding:0;accent-color:var(--primary)}
+</style>
 </head>
 <body data-theme="light">
 
@@ -1824,80 +2080,7 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
     <div class="header-right">
       <div class="header-clock" data-clock="header"></div>
       <div class="header-count-badge" id="headerCountBadge">0 รายการ</div>
-      <button class="theme-toggle" onclick="toggleTheme()" title="เปลี่ยนธีม" aria-label="เปลี่ยนโหมดสว่าง/มืด" id="themeBtn">🌓</button>
-    </div>
-  </div>
-
-  <!-- ===== STATS ===== -->
-  <!-- ===== V20: แถบติดตั้งแอปลงหน้าจอ ===== -->
-  <div id="installBar">
-    <span id="installText">📲 ติดตั้งแอปนี้ลงหน้าจอเครื่อง เพื่อเปิดใช้งานได้เร็วขึ้นเหมือนแอปทั่วไป</span>
-    <button class="btn-action" id="installBtn" style="background:linear-gradient(135deg,#4338ca,#6d28d9);min-height:38px;padding:8px 18px" onclick="doInstall()">ติดตั้งแอป</button>
-    <button class="btn-action" style="background:linear-gradient(135deg,#64748b,#475569);min-height:38px;padding:8px 14px" onclick="dismissInstall()">ไว้ก่อน</button>
-  </div>
-
-  <!-- ===== V19: แผงสรุป KPI ===== -->
-  <div class="kpi-wrap" id="stats-area">
-    <div class="kpi-hero" onclick="jumpToFilter('')" title="แสดงข้อมูลทั้งหมด">
-      <span class="h-label">ยอดทะเบียนทั้งหมด</span>
-      <span class="h-value" id="count-all">0</span>
-      <div class="h-meta">
-        <span>เพิ่มวันนี้<b id="kpi-today">0</b></span>
-        <span>เดือนนี้<b id="kpi-month">0</b></span>
-        <span>ประเภทที่ใช้งาน<b id="kpi-types">0</b></span>
-      </div>
-    </div>
-    <div class="kpi-grid">
-      <div class="kpi-card" id="kpi-customer" style="--c:#059669;--cl:#c5e9dc;--cb:#8bd0ba;--cd:rgba(5,150,105,.345);--cdb:rgba(16,185,129,.55);--cdl:#5eead4;--ct:#065f46" onclick="jumpToFilter('รถยนต์ลูกค้าทั่วไป')" title="ลูกค้าทั่วไป">
-        <div class="c-top"><span class="c-value" id="count-customer">0</span><span class="c-pct" id="pct-customer">0%</span></div>
-        <div class="c-label">ลูกค้าทั่วไป</div>
-        <div class="c-bar"><i id="bar-customer" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-vip" style="--c:#d97706;--cl:#f8e0bc;--cb:#efc085;--cd:rgba(217,119,6,.345);--cdb:rgba(245,158,11,.55);--cdl:#fcd34d;--ct:#92400e" onclick="jumpToFilter('รถยนต์VIP')" title="VIP">
-        <div class="c-top"><span class="c-value" id="count-vip">0</span><span class="c-pct" id="pct-vip">0%</span></div>
-        <div class="c-label">VIP</div>
-        <div class="c-bar"><i id="bar-vip" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-staff" style="--c:#2563eb;--cl:#c9dafa;--cb:#98b6f6;--cd:rgba(37,99,235,.368);--cdb:rgba(96,165,250,.55);--cdl:#93c5fd;--ct:#1d4ed8" onclick="jumpToFilter('รถยนต์พนักงานซีคอน')" title="พนักงานซีคอน">
-        <div class="c-top"><span class="c-value" id="count-staff">0</span><span class="c-pct" id="pct-staff">0%</span></div>
-        <div class="c-label">พนักงานซีคอน</div>
-        <div class="c-bar"><i id="bar-staff" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-zone" style="--c:#6366f1;--cl:#d6d7fc;--cb:#b3b5f9;--cd:rgba(99,102,241,.368);--cdb:rgba(129,140,248,.55);--cdl:#a5b4fc;--ct:#4338ca" onclick="jumpToFilter('รถยนต์หน่วยงานราชการ')" title="หน่วยงานราชการ">
-        <div class="c-top"><span class="c-value" id="count-zone">0</span><span class="c-pct" id="pct-zone">0%</span></div>
-        <div class="c-label">หน่วยงานราชการ</div>
-        <div class="c-bar"><i id="bar-zone" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-shop" style="--c:#16a34a;--cl:#c7ebd2;--cb:#92d5a9;--cd:rgba(22,163,74,.345);--cdb:rgba(74,222,128,.55);--cdl:#86efac;--ct:#166534" onclick="jumpToFilter('รถยนต์ร้านค้า')" title="ร้านค้า">
-        <div class="c-top"><span class="c-value" id="count-shop">0</span><span class="c-pct" id="pct-shop">0%</span></div>
-        <div class="c-label">ร้านค้า</div>
-        <div class="c-bar"><i id="bar-shop" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-tax" style="--c:#dc2626;--cl:#f8cdcd;--cb:#f09b9b;--cd:rgba(220,38,38,.345);--cdb:rgba(248,113,113,.55);--cdl:#fca5a5;--ct:#991b1b" onclick="jumpToFilter('รถยนต์สรรพากร')" title="สรรพากร">
-        <div class="c-top"><span class="c-value" id="count-tax">0</span><span class="c-pct" id="pct-tax">0%</span></div>
-        <div class="c-label">สรรพากร</div>
-        <div class="c-bar"><i id="bar-tax" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-monthly" style="--c:#7c3aed;--cl:#dfcffb;--cb:#c1a2f7;--cd:rgba(124,58,237,.368);--cdb:rgba(167,139,250,.55);--cdl:#c4b5fd;--ct:#6d28d9" onclick="jumpToFilter('รถยนต์ลูกค้ารายเดือน')" title="ลูกค้ารายเดือน">
-        <div class="c-top"><span class="c-value" id="count-monthly">0</span><span class="c-pct" id="pct-monthly">0%</span></div>
-        <div class="c-label">ลูกค้ารายเดือน</div>
-        <div class="c-bar"><i id="bar-monthly" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-black" style="--c:#334155;--cl:#cfd4db;--cb:#a0a8b3;--cd:rgba(100,116,139,.402);--cdb:rgba(148,163,184,.55);--cdl:#cbd5e1;--ct:#334155" onclick="jumpToFilter('รถยนต์Blacklist')" title="Blacklist">
-        <div class="c-top"><span class="c-value" id="count-black">0</span><span class="c-pct" id="pct-black">0%</span></div>
-        <div class="c-label">Blacklist</div>
-        <div class="c-bar"><i id="bar-black" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-priority" style="--c:#e11d48;--cl:#f9cbd6;--cb:#f297ab;--cd:rgba(225,29,72,.345);--cdb:rgba(251,113,133,.55);--cdl:#fda4af;--ct:#9f1239" onclick="jumpToFilter('รถยนต์ลูกค้าPriority')" title="Priority">
-        <div class="c-top"><span class="c-value" id="count-priority">0</span><span class="c-pct" id="pct-priority">0%</span></div>
-        <div class="c-label">Priority</div>
-        <div class="c-bar"><i id="bar-priority" style="width:0%"></i></div>
-      </div>
-      <div class="kpi-card" id="kpi-seaconplusx" style="--c:#0369a1;--cl:#c2ddee;--cb:#89bad7;--cd:rgba(3,105,161,.402);--cdb:rgba(56,189,248,.55);--cdl:#7dd3fc;--ct:#075985" onclick="jumpToFilter('รถยนต์ลูกค้าSeacon Plus X')" title="Seacon Plus X">
-        <div class="c-top"><span class="c-value" id="count-seaconplusx">0</span><span class="c-pct" id="pct-seaconplusx">0%</span></div>
-        <div class="c-label">Seacon Plus X</div>
-        <div class="c-bar"><i id="bar-seaconplusx" style="width:0%"></i></div>
-      </div>
+      <button class="theme-toggle" onclick="toggleTheme()" title="เปลี่ยนธีม" aria-label="เปลี่ยนโหมดสว่าง/มืด" id="themeBtn"></button>
     </div>
   </div>
 
@@ -1905,20 +2088,16 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
   <div class="cmd-bar">
     <div class="cmd-top">
       <div class="cmd-tabs">
-        <!-- V26: ย้ายปุ่มเปิดฟอร์มจัดการข้อมูลมาไว้แถวเดียวกับปุ่มอื่น
-             เดิมอยู่คนละแถบทำให้ผู้ใช้ต้องกวาดสายตาสองที่ และกินความสูงหน้าจอโดยไม่จำเป็น -->
-        <button class="cmd-tab" id="tabForm" data-panel="formContent" onclick="toggleForm()">
-          📝 จัดการข้อมูลทะเบียนรถ <span class="tab-badge" id="tabFormBadge">เพิ่มใหม่</span>
-        </button>
-        <button class="cmd-tab" data-panel="pnlSheet"  onclick="switchPanel('pnlSheet')">📗 Google Sheets</button>
-        <button class="cmd-tab" data-panel="pnlCloud"  onclick="switchPanel('pnlCloud')">☁️ คลาวด์ (บันทึกร่วม)</button>
-        <button class="cmd-tab" data-panel="pnlReport" onclick="switchPanel('pnlReport')">📊 รายงานสรุป</button>
-        <button class="cmd-tab" data-panel="pnlData"   onclick="switchPanel('pnlData')">📁 นำเข้า / ส่งออก</button>
+        <button class="cmd-tab" id="tabForm" data-panel="formContent" onclick="formMenu()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>เพิ่มทะเบียนรถ</button>
+        <button class="cmd-tab" data-panel="pnlReport" onclick="switchPanel('pnlReport')"><span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span>รายงานสรุป</button>
+        <button class="cmd-tab" data-panel="pnlData" onclick="switchPanel('pnlData')"><span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v13M4.5 13.5 8 17l3.500-3.500M16 20V7M12.500 10.500 16 7l3.500 3.500"/></svg></span>ส่งออก / นำเข้า</button>
+        <button class="cmd-tab" data-panel="pnlSheet" onclick="switchPanel('pnlSheet')"><span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span>Google Sheets</button>
+        <button class="cmd-tab" data-panel="pnlCloud" onclick="switchPanel('pnlCloud')"><span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 11a3.8 3.8 0 0 1-.5 7.5z"/></svg></span>คลาวด์</button>
       </div>
       <div class="cmd-status">
         <span class="cmd-chip" id="cloudChip" title="สถานะการเชื่อมต่อคลาวด์"><span class="led" id="cloudDot"></span><span id="cloudLabel">โหมดออฟไลน์ (เก็บในเครื่อง)</span></span>
         <span class="cmd-chip" id="sheetChip" title="สถานะการดึงข้อมูลจาก Google Sheets"><span class="led" id="sheetDot"></span><span id="sheetLabel">ยังไม่ได้ดึงข้อมูลจากชีต</span></span>
-        <span class="cmd-chip" id="saveStateChip" title="ข้อมูลถูกบันทึกไว้ที่ใดบ้าง">💾 กำลังตรวจสอบพื้นที่จัดเก็บ</span>
+        <span class="cmd-chip" id="saveStateChip" title="ข้อมูลถูกบันทึกไว้ที่ใดบ้าง">กำลังตรวจสอบพื้นที่จัดเก็บ</span>
       </div>
     </div>
 
@@ -1959,10 +2138,10 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
       <div class="ex-files">
         <h5>สำรองและนำเข้าข้อมูล</h5>
         <div class="cmd-row">
-          <button class="btn-action" style="background:linear-gradient(135deg,#4f46e5,#4338ca)" onclick="exportJSON()">สำรองข้อมูลทั้งหมด (JSON)</button>
-          <button class="btn-action" style="background:linear-gradient(135deg,#15803d,#166534)" onclick="document.getElementById('fileInput').click()">นำเข้า JSON</button>
-          <button class="btn-action" style="background:linear-gradient(135deg,#0e7490,#155e75)" onclick="checkStorage()">ตรวจสอบพื้นที่จัดเก็บ</button>
-          <button class="btn-action" style="background:linear-gradient(135deg,#e11d48,#be123c)" onclick="confirmReset()">ล้างฐานข้อมูล</button>
+          <button class="btn-action alt" onclick="exportJSON()">สำรองข้อมูลทั้งหมด (JSON)</button>
+          <button class="btn-action alt" onclick="document.getElementById('fileInput').click()">นำเข้า JSON</button>
+          <button class="btn-action alt" onclick="checkStorage()">ตรวจสอบพื้นที่จัดเก็บ</button>
+          <button class="btn-action danger" onclick="confirmReset()">ล้างฐานข้อมูล</button>
           <input type="file" id="fileInput" style="display:none" accept=".json" onchange="importJSON(this)">
         </div>
         <div class="cmd-hint">ควรสำรองข้อมูลทั้งหมดก่อนล้างฐานข้อมูลทุกครั้ง เพราะการล้างมีผลกับข้อมูลบนคลาวด์ด้วย</div>
@@ -1971,10 +2150,10 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
 
     <!-- แผงคลาวด์: บันทึกร่วมกันแบบเรียลไทม์ (V27 เปิดกลับมาใช้งานเต็มรูปแบบ) -->
     <div class="cmd-panel" id="pnlCloud">
-      <h4>☁️ ซิงก์ข้อมูลร่วมกันแบบเรียลไทม์ (Apps Script)</h4>
+      <h4>ซิงก์ข้อมูลร่วมกันแบบเรียลไทม์ (Apps Script)</h4>
       <div class="cmd-row">
-        <button class="btn-action" style="background:linear-gradient(135deg,#14b8a6,#0f766e)" onclick="cloudManualRefresh()">🔄 ดึงข้อมูลล่าสุด</button>
-        <button class="btn-action" id="btnCloudUpload" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)" onclick="confirmCloudUpload()">⬆️ อัปโหลดทั้งหมดขึ้นคลาวด์</button>
+        <button class="btn-action" onclick="cloudManualRefresh()">ดึงข้อมูลล่าสุด</button>
+        <button class="btn-action alt" id="btnCloudUpload" onclick="confirmCloudUpload()">อัปโหลดทั้งหมดขึ้นคลาวด์</button>
         <span id="cloudTime"  style="font-size:.8rem;opacity:.75"></span>
         <span id="cloudCount" style="font-size:.8rem;opacity:.75"></span>
       </div>
@@ -1985,22 +2164,22 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
         </div>
         <div class="cmd-field" style="justify-content:flex-end;flex:0 0 auto;min-width:170px">
           <label>&nbsp;</label>
-          <button class="btn-action" style="background:linear-gradient(135deg,#16a34a,#15803d)" onclick="saveCloudUrl()">✅ บันทึก &amp; เชื่อมต่อ</button>
+          <button class="btn-action" onclick="saveCloudUrl()">บันทึก &amp; เชื่อมต่อ</button>
         </div>
       </div>
       <div class="cmd-hint">
         เปิดโหมดนี้เมื่อต้องการให้ <b>ทุกคนเพิ่มและแก้ไขข้อมูลร่วมกันได้</b> จากหน้าเว็บโดยตรง — ข้อมูลจะถูกบันทึกขึ้น Google Sheets
-        และอัปเดตให้ทุกเครื่องอัตโนมัติทุก 10 วินาที · เว้นว่าง = กลับไปใช้โหมดอ่านอย่างเดียวจากแผง 📗 Google Sheets<br>
+        และอัปเดตให้ทุกเครื่องอัตโนมัติทุก 10 วินาที · เว้นว่าง = กลับไปใช้โหมดอ่านอย่างเดียวจากแผง Google Sheets<br>
         ต้องติดตั้งไฟล์ <b>Code.gs</b> ในชีตและ Deploy เป็น Web app โดยตั้ง <b>Who has access: Anyone</b> ก่อนใช้งาน
       </div>
     </div>
 
     <!-- แผงที่ 3: Google Sheets -->
     <div class="cmd-panel" id="pnlSheet">
-      <h4>📗 เชื่อมกับ Google Sheets โดยตรง (อ่านอย่างเดียว)</h4>
+      <h4>เชื่อมกับ Google Sheets โดยตรง (อ่านอย่างเดียว)</h4>
       <div class="cmd-row">
-        <button class="btn-action" id="btnSheetPull" style="background:linear-gradient(135deg,#059669,#047857)" onclick="gsPull(false)">📗 ดึงข้อมูลจาก Google Sheets</button>
-        <button class="btn-action" style="background:linear-gradient(135deg,#64748b,#475569)" onclick="openSheetInBrowser()">🔗 เปิดชีตในแท็บใหม่</button>
+        <button class="btn-action" id="btnSheetPull" onclick="gsPull(false)">ดึงข้อมูลจาก Google Sheets</button>
+        <button class="btn-action alt" onclick="openSheetInBrowser()">เปิดชีตในแท็บใหม่</button>
       </div>
       <div class="cmd-grid" style="margin-top:12px">
         <div class="cmd-field">
@@ -2027,23 +2206,23 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
         </div>
       </div>
       <div class="cmd-row" style="margin-top:10px">
-        <button class="btn-action" style="background:linear-gradient(135deg,#16a34a,#15803d)" onclick="saveSheetConfig()">✅ บันทึก &amp; ดึงข้อมูลทันที</button>
+        <button class="btn-action" onclick="saveSheetConfig()">บันทึก &amp; ดึงข้อมูลทันที</button>
       </div>
-      <div class="cmd-hint">💡 ระบบดึงข้อมูลแบบ CSV ก่อนเสมอ เพื่อให้ค่าทุกคอลัมน์ (โดยเฉพาะ <b>Rec.No</b> และ <b>เดือน/ปี</b>) ตรงกับที่แสดงในชีตต้นฉบับทุกตัวอักษร หากเปิดไฟล์จากเครื่องโดยตรงแล้วถูกบล็อก ระบบจะถอยไปใช้วิธีสำรองอัตโนมัติ<br>⚠️ ต้องตั้งสิทธิ์ชีตเป็น <b>"ทุกคนที่มีลิงก์ = ผู้อ่าน"</b><br>📖 โหมดนี้ <b>อ่านอย่างเดียว</b> — การเพิ่ม/แก้/ลบ ในหน้าเว็บจะเก็บไว้ในเครื่องผู้ใช้คนนั้นเท่านั้น ไม่ถูกส่งกลับขึ้นชีต หากต้องการให้ทุกคนเห็นข้อมูลเดียวกัน ให้กรอกข้อมูลลงในชีตโดยตรง แล้วเปิด <b>รีเฟรชอัตโนมัติ</b> ไว้</div>
+      <div class="cmd-hint">ระบบดึงข้อมูลแบบ CSV ก่อนเสมอ เพื่อให้ค่าทุกคอลัมน์ (โดยเฉพาะ <b>Rec.No</b> และ <b>เดือน/ปี</b>) ตรงกับที่แสดงในชีตต้นฉบับทุกตัวอักษร หากเปิดไฟล์จากเครื่องโดยตรงแล้วถูกบล็อก ระบบจะถอยไปใช้วิธีสำรองอัตโนมัติ<br>ต้องตั้งสิทธิ์ชีตเป็น <b>"ทุกคนที่มีลิงก์ = ผู้อ่าน"</b><br>โหมดนี้ <b>อ่านอย่างเดียว</b> — การเพิ่ม/แก้/ลบ ในหน้าเว็บจะเก็บไว้ในเครื่องผู้ใช้คนนั้นเท่านั้น ไม่ถูกส่งกลับขึ้นชีต หากต้องการให้ทุกคนเห็นข้อมูลเดียวกัน ให้กรอกข้อมูลลงในชีตโดยตรง แล้วเปิด <b>รีเฟรชอัตโนมัติ</b> ไว้</div>
     </div>
 
     <!-- แผงที่ 4: รายงาน -->
     <div class="cmd-panel" id="pnlReport">
-      <h4>📊 รายงานสรุปอย่างเป็นทางการ</h4>
+      <h4>รายงานสรุปอย่างเป็นทางการ</h4>
       <div class="cmd-row">
-        <button class="btn-action" style="background:linear-gradient(135deg,#f59e0b,#d97706)" onclick="openReport('day')">📅 รายวัน</button>
-        <button class="btn-action" style="background:linear-gradient(135deg,#f97316,#ea580c)" onclick="openReport('week')">🗓️ รายสัปดาห์</button>
-        <button class="btn-action" style="background:linear-gradient(135deg,#dc2626,#b91c1c)" onclick="openReport('month')">📆 รายเดือน</button>
-        <button class="btn-action" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)" onclick="openReport('year')">📈 รายปี</button>
+        <button class="btn-action" onclick="openReport('day')">รายวัน</button>
+        <button class="btn-action" onclick="openReport('week')">รายสัปดาห์</button>
+        <button class="btn-action" onclick="openReport('month')">รายเดือน</button>
+        <button class="btn-action" onclick="openReport('year')">รายปี</button>
         <span class="cmd-chip" id="chipToday">เพิ่มวันนี้ 0 รายการ</span>
         <span class="cmd-chip" id="chipTotal">สะสม 0 รายการ</span>
       </div>
-      <div class="cmd-hint">รายงานแสดงยอดเพิ่มใหม่และยอดสะสมแยกทุกประเภท พร้อมกราฟแนวโน้ม บทสรุปผู้บริหาร และช่องลงนาม สั่งพิมพ์หรือบันทึกเป็น PDF ขนาด A4 แนวนอนได้ทันที</div>
+      <div class="cmd-hint">รายงานแสดงยอดเพิ่มใหม่และยอดสะสมแยกทุกประเภท พร้อมกราฟแนวโน้ม และบทสรุปผู้บริหาร สั่งพิมพ์หรือบันทึกเป็น PDF ขนาด A4 แนวนอนได้ทันที</div>
     </div>
   </div>
 
@@ -2057,6 +2236,7 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
       <div class="toggle-icon-wrap" id="toggleIcon">+</div>
     </div>
     <div class="card-form" id="formContent">
+      <div class="fm-head"><h2 id="formTitle">เพิ่มทะเบียนรถ</h2><button type="button" onclick="closeForm()" aria-label="ปิดฟอร์ม"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="grid-form">
         <input type="hidden" id="editCarId">
         <div class="input-group" id="inType-group">
@@ -2139,10 +2319,90 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
       </div>
 
       <div class="form-actions" id="formActions">
-        <button class="btn-save" id="btnAdd"    onclick="handleSave()">💾 บันทึกข้อมูลเข้าฐานข้อมูล</button>
-        <button class="btn-save" id="btnUpdate" onclick="handleUpdate()">✅ ยืนยันการอัปเดตข้อมูล</button>
-        <button class="btn-save" id="btnCancel" onclick="cancelEdit()">✖ ยกเลิกแก้ไข</button>
-        <button class="btn-save" id="btnReset"  onclick="resetForm()" style="background:linear-gradient(135deg,#64748b,#475569)">🔄 ล้างฟอร์ม</button>
+        <button class="btn-save" id="btnAdd"    onclick="handleSave()">บันทึกข้อมูล</button>
+        <button class="btn-save" id="btnUpdate" onclick="handleUpdate()">บันทึกการแก้ไข</button>
+        <button class="btn-save" id="btnCancel" onclick="cancelEdit()">ยกเลิก</button>
+        <button class="btn-save" id="btnReset"  onclick="resetForm()">ล้างฟอร์ม</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STATS ===== -->
+  <!-- ===== V20: แถบติดตั้งแอปลงหน้าจอ ===== -->
+  <div id="installBar">
+    <span id="installText">📲 ติดตั้งแอปนี้ลงหน้าจอเครื่อง เพื่อเปิดใช้งานได้เร็วขึ้นเหมือนแอปทั่วไป</span>
+    <button class="btn-action" id="installBtn" style="background:linear-gradient(135deg,#4338ca,#6d28d9);min-height:38px;padding:8px 18px" onclick="doInstall()">ติดตั้งแอป</button>
+    <button class="btn-action" style="background:linear-gradient(135deg,#64748b,#475569);min-height:38px;padding:8px 14px" onclick="dismissInstall()">ไว้ก่อน</button>
+  </div>
+
+  <!-- ===== V19: แผงสรุป KPI ===== -->
+  <div class="kpi-wrap" id="stats-area">
+    <div class="kpi-hero" role="button" tabindex="0" onclick="jumpToFilter('')" title="แสดงข้อมูลทั้งหมด">
+      <svg class="h-car" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 34V26q0-5 5-6l5-10q1.500-3 5-3h18q3.500 0 5 3l5 10q5 1 5 6v8q0 2-2 2h-4v3q0 2-2 2h-3q-2 0-2-2v-3H21v3q0 2-2 2h-3q-2 0-2-2v-3h-4q-2 0-2-2zM18 20h28M14 27h6M44 27h6M27 29h10"/></svg>
+      <div><span class="h-label">ยอดทะเบียนทั้งหมด</span><span class="h-value" id="count-all">0</span><span class="h-unit">คัน</span></div>
+      <div class="h-mix" id="kpiMix" aria-hidden="true"></div>
+      <div class="h-meta"><span>เพิ่มวันนี้<b id="kpi-today">0</b></span><span>เดือนนี้<b id="kpi-month">0</b></span><span>ประเภทรถ<b id="kpi-types">0</b></span></div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-customer" style="--c:#059669;--cl:#c5e9dc;--cb:#8bd0ba;--cd:rgba(5,150,105,.345);--cdb:rgba(16,185,129,.55);--cdl:#5eead4;--ct:#065f46" onclick="jumpToFilter('รถยนต์ลูกค้าทั่วไป')" title="ลูกค้าทั่วไป">
+        <div class="c-label">ลูกค้าทั่วไป</div>
+        <span class="c-value" id="count-customer">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-customer" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c.6-4 3.300-6 7-6s6.400 2 7 6"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-customer">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-customer"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-vip" style="--c:#d97706;--cl:#f8e0bc;--cb:#efc085;--cd:rgba(217,119,6,.345);--cdb:rgba(245,158,11,.55);--cdl:#fcd34d;--ct:#92400e" onclick="jumpToFilter('รถยนต์VIP')" title="VIP">
+        <div class="c-label">VIP</div>
+        <span class="c-value" id="count-vip">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-vip" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.300 5.900.9-4.250 4.100 1 5.800L12 16.900l-5.250 2.700 1-5.800L3.500 9.700l5.900-.9z"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-vip">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-vip"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-staff" style="--c:#2563eb;--cl:#c9dafa;--cb:#98b6f6;--cd:rgba(37,99,235,.368);--cdb:rgba(96,165,250,.55);--cdl:#93c5fd;--ct:#1d4ed8" onclick="jumpToFilter('รถยนต์พนักงานซีคอน')" title="พนักงานซีคอน">
+        <div class="c-label">พนักงานซีคอน</div>
+        <span class="c-value" id="count-staff">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-staff" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M10 5V3h4v2"/><circle cx="12" cy="11" r="2.200"/><path d="M8.500 17c.5-1.800 1.800-2.600 3.500-2.600s3 .8 3.500 2.600"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-staff">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-staff"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-zone" style="--c:#6366f1;--cl:#d6d7fc;--cb:#b3b5f9;--cd:rgba(99,102,241,.368);--cdb:rgba(129,140,248,.55);--cdl:#a5b4fc;--ct:#4338ca" onclick="jumpToFilter('รถยนต์หน่วยงานราชการ')" title="หน่วยงานราชการ">
+        <div class="c-label">หน่วยงานราชการ</div>
+        <span class="c-value" id="count-zone">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-zone" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9.500 12 4l8.500 5.500zM5 20h14M6.500 10v7M10.200 10v7M13.800 10v7M17.500 10v7"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-zone">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-zone"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-shop" style="--c:#16a34a;--cl:#c7ebd2;--cb:#92d5a9;--cd:rgba(22,163,74,.345);--cdb:rgba(74,222,128,.55);--cdl:#86efac;--ct:#166534" onclick="jumpToFilter('รถยนต์ร้านค้า')" title="ร้านค้า">
+        <div class="c-label">ร้านค้า</div>
+        <span class="c-value" id="count-shop">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-shop" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500 5.500 4h13L20 9.500M5.500 11v9h13v-9M4 9.500c0 2 2.700 2 2.700 0 0 2 2.650 2 2.650 0 0 2 2.650 2 2.650 0 0 2 2.650 2 2.650 0 0 2 2.650 2 2.650 0 0 2 2.700 2 2.700 0M10 20v-5h4v5"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-shop">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-shop"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-tax" style="--c:#dc2626;--cl:#f8cdcd;--cb:#f09b9b;--cd:rgba(220,38,38,.345);--cdb:rgba(248,113,113,.55);--cdl:#fca5a5;--ct:#991b1b" onclick="jumpToFilter('รถยนต์สรรพากร')" title="สรรพากร">
+        <div class="c-label">สรรพากร</div>
+        <span class="c-value" id="count-tax">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-tax" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-2.400-1.500-2.400 1.500-2.400-1.500-2.400 1.500L6 19zM9.500 8h5M9.500 12h5"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-tax">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-tax"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-monthly" style="--c:#7c3aed;--cl:#dfcffb;--cb:#c1a2f7;--cd:rgba(124,58,237,.368);--cdb:rgba(167,139,250,.55);--cdl:#c4b5fd;--ct:#6d28d9" onclick="jumpToFilter('รถยนต์ลูกค้ารายเดือน')" title="ลูกค้ารายเดือน">
+        <div class="c-label">ลูกค้ารายเดือน</div>
+        <span class="c-value" id="count-monthly">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-monthly" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-monthly">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-monthly"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-black" style="--c:#334155;--cl:#cfd4db;--cb:#a0a8b3;--cd:rgba(100,116,139,.402);--cdb:rgba(148,163,184,.55);--cdl:#cbd5e1;--ct:#334155" onclick="jumpToFilter('รถยนต์Blacklist')" title="Blacklist">
+        <div class="c-label">Blacklist</div>
+        <span class="c-value" id="count-black">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-black" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.500 6.500 11 11"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-black">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-black"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-priority" style="--c:#e11d48;--cl:#f9cbd6;--cb:#f297ab;--cd:rgba(225,29,72,.345);--cdb:rgba(251,113,133,.55);--cdl:#fda4af;--ct:#9f1239" onclick="jumpToFilter('รถยนต์ลูกค้าPriority')" title="Priority">
+        <div class="c-label">Priority</div>
+        <span class="c-value" id="count-priority">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-priority" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2.500 4L17 12H6"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-priority">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-priority"></span></div>
+      </div>
+      <div class="kpi-card" role="button" tabindex="0" id="kpi-seaconplusx" style="--c:#0369a1;--cl:#c2ddee;--cb:#89bad7;--cd:rgba(3,105,161,.402);--cdb:rgba(56,189,248,.55);--cdl:#7dd3fc;--ct:#075985" onclick="jumpToFilter('รถยนต์ลูกค้าSeacon Plus X')" title="Seacon Plus X">
+        <div class="c-label">Seacon Plus X</div>
+        <span class="c-value" id="count-seaconplusx">0</span>
+        <span class="c-ring"><svg class="rg" viewBox="0 0 54 54" aria-hidden="true"><circle class="bg" cx="27" cy="27" r="24.500"/><circle class="fg" id="bar-seaconplusx" cx="27" cy="27" r="24.500" pathLength="100" stroke-dasharray="0 100"/></svg><span class="c-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg></span></span>
+        <div class="c-foot"><span><b class="c-pct" id="pct-seaconplusx">0%</b><span class="sfx"> ของทั้งหมด</span></span><span class="c-new" id="new-seaconplusx"></span></div>
       </div>
     </div>
   </div>
@@ -2162,13 +2422,14 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
   <div class="table-section" id="tableAnchor">
     <div class="scan-beam" id="scanBeam"></div>
     <div class="table-top-bar">
+      <h2 class="tb-title">ทะเบียนรถ</h2>
       <div class="search-wrap">
-        <span class="search-icon">🔎</span>
-        <input type="search" id="searchBox" placeholder="พิมพ์เพื่อค้นหา... (กด / เพื่อเริ่มค้นหาเร็ว)" oninput="debouncedFilter()" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off">
+        <span class="search-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></span>
+        <input type="search" id="searchBox" placeholder="ค้นหาทะเบียน ชื่อ เบอร์โทร หรือร้าน" oninput="debouncedFilter()" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off">
       </div>
       <div class="filter-select-wrap">
         <select id="filterType" onchange="applyFilters()">
-          <option value="">-- แสดงทั้งหมด --</option>
+          <option value="">ทุกประเภทรถ</option>
           <option value="รถยนต์ลูกค้าทั่วไป">ลูกค้าทั่วไป</option>
           <option value="รถยนต์VIP">VIP</option>
           <option value="รถยนต์พนักงานซีคอน">พนักงานซีคอน</option>
@@ -2181,8 +2442,13 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
           <option value="รถยนต์ลูกค้าSeacon Plus X">Seacon Plus X</option>
         </select>
       </div>
-      <button class="ex-mini" type="button" onclick="exFromTable()">ส่งออกผลนี้</button>
+      <select id="mSort" aria-label="เรียงตาม" onchange="sortCol=this.value;sortDir='asc';updateSortIndicators();applyFilters()">
+        <option value="no">เรียง Rec.No</option><option value="name">เรียงเจ้าของ</option><option value="plate">เรียงทะเบียน</option><option value="brand">เรียงยี่ห้อ</option><option value="level">เรียงชั้น</option>
+      </select>
+      <button class="ex-mini" type="button" onclick="exFromTable()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14"/></svg>ส่งออกผลนี้</button>
     </div>
+    <div class="tb-act" id="tbAct"></div>
+    <div class="pg-bar"><span><b id="piTotal">0 คัน</b> <span id="piPage"></span></span><div class="pg-btns" id="pageBtns"></div></div>
     <div class="scroll-hint">← เลื่อนซ้าย-ขวาเพื่อดูข้อมูลเพิ่มเติม →</div>
     <div class="table-wrapper">
       <table>
@@ -2201,24 +2467,11 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
             <th class="sortable" id="th-level" onclick="sortBy('level')">ชั้น</th>
             <th>แผนก/ร้าน</th>
           </tr>
-          <tr class="pagination-info-row" id="theadInfoRow">
-            <td colspan="12">
-              <div class="pagi-inline-wrap">
-                <div class="pagi-info-left">
-                  <span class="pi-total" id="piTotal">รวม 0 รายการ</span>
-                  <span class="pi-page"  id="piPage"></span>
-                </div>
-                <div class="pagi-btns-inline" id="pageBtns"></div>
-              </div>
-            </td>
-          </tr>
         </thead>
         <tbody id="dataTableBody"></tbody>
       </table>
     </div>
-    <div class="pagination-bar" id="paginationBar" style="display:none">
-      <span id="paginationInfo">แสดง 0 รายการ</span>
-    </div>
+    <div class="pg-bar" id="pgBottom"><span id="piPage2"></span><div class="pg-btns" id="pageBtns2"></div></div>
   </div>
 
 </div><!-- end container -->
@@ -20961,6 +21214,24 @@ function getTypeBadge(type){
 }
 
 // ==================== STATS (single-pass) ====================
+/* สีบนแถบสัดส่วนของการ์ดยอดรวม: เฉดสว่างของสีการ์ดแต่ละใบ เพื่อให้เห็นชัดบนพื้นม่วง */
+const KPI_MIX = { customer:'#5eead4', vip:'#fcd34d', staff:'#93c5fd', zone:'#c7d2fe', shop:'#86efac', tax:'#fca5a5', monthly:'#e9d5ff', black:'#64748b', priority:'#fb7185', seaconplusx:'#38bdf8' };
+/* ตัวเลขวิ่งจากค่าเดิมไปค่าใหม่ เฉพาะเมื่อยอดเปลี่ยนจริง */
+function setCount(el, n){
+  const from = Number(el.dataset.v || 0), end = n.toLocaleString('th-TH');
+  if(el.dataset.v === String(n)) return;
+  el.dataset.v = n;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches){ el.textContent = end; return; }
+  const t0 = performance.now(), D = 650;
+  const step = t => {
+    if(el.dataset.v !== String(n)) return;   // มียอดใหม่เข้ามาระหว่างวิ่ง
+    const p = Math.min(1, Math.max(0, (t - t0) / D));
+    el.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - p, 3))).toLocaleString('th-TH');
+    if(p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  setTimeout(() => { if(el.dataset.v === String(n)) el.textContent = end; }, D + 80);   // แท็บที่ถูกพักไม่วาดเฟรม ตัวเลขต้องถูกอยู่ดี
+}
 function updateStats(){
   const counts = {
     'รถยนต์ลูกค้าทั่วไป':0,'รถยนต์VIP':0,'รถยนต์พนักงานซีคอน':0,
@@ -20982,7 +21253,6 @@ function updateStats(){
     priority:'รถยนต์ลูกค้าPriority', seaconplusx:'รถยนต์ลูกค้าSeacon Plus X'
   };
   const total = cars.length || 1;
-  const maxCount = Math.max(1, ...Object.values(counts));
   let activeTypes = 0;
   Object.keys(KPI_MAP).forEach(key => {
     const n = counts[KPI_MAP[key]] || 0;
@@ -20990,10 +21260,13 @@ function updateStats(){
     const elV = document.getElementById('count-' + key);
     const elP = document.getElementById('pct-' + key);
     const elB = document.getElementById('bar-' + key);
-    if(elV) elV.textContent = n.toLocaleString('th-TH');
+    if(elV) setCount(elV, n);
     if(elP) elP.textContent = (n * 100 / total).toFixed(1) + '%';
-    if(elB) elB.style.width = (n * 100 / maxCount).toFixed(1) + '%';
+    if(elB){ elB.style.strokeDasharray = (n * 100 / total).toFixed(2) + ' 100'; elB.style.opacity = n ? 1 : 0; }
   });
+
+  document.getElementById('kpiMix').innerHTML = Object.keys(KPI_MAP).filter(k => counts[KPI_MAP[k]]).map(k =>
+    '<i style="--m:' + KPI_MIX[k] + ';flex:' + counts[KPI_MAP[k]] + ' 0 0"></i>').join('');
 
   // ยอดเพิ่มใหม่วันนี้/เดือนนี้ บนการ์ดหลัก (ใช้ตัวคำนวณชุดเดียวกับใบรายงาน จึงตรงกันเสมอ)
   try{
@@ -21008,14 +21281,40 @@ function updateStats(){
     if(et) et.textContent = today.newAll.toLocaleString('th-TH');
     if(em) em.textContent = month.newAll.toLocaleString('th-TH');
     if(ey) ey.textContent = activeTypes + ' / 10';
+    Object.keys(KPI_MAP).forEach(k => {
+      const i = RPT_TYPES.findIndex(t => t.key === KPI_MAP[k]), v = i < 0 ? 0 : month.rows[i].added;
+      document.getElementById('new-' + k).textContent = v ? '+' + v.toLocaleString('th-TH') + ' เดือนนี้' : '';
+    });
   }catch(e){ console.warn('คำนวณยอดเพิ่มใหม่ไม่สำเร็จ:', e); }
 
-  document.getElementById('count-all').textContent          = cars.length.toLocaleString('th-TH');
+  setCount(document.getElementById('count-all'), cars.length);
   document.getElementById('headerCountBadge').textContent   = cars.length.toLocaleString('th-TH')+' รายการ';
 }
 
+/* จุดสีตามสีรถจริง ช่วยกวาดตาหารถในลานได้เร็ว · สีที่ไม่รู้จักไม่แสดงจุด ดีกว่าเดาผิด */
+const CAR_COLORS = [['ขาว','#ffffff'],['บรอนซ์เงิน','#c3c9d1'],['บรอนซ์ทอง','#c9a55c'],['บรอนซ์เทา','#868c95'],['บรอนซ์','#a88f6d'],['เงิน','#c9ced6'],['เทา','#7b818c'],['ดำ','#15171c'],['แดง','#d11f2f'],['น้ำเงิน','#1d3fae'],['น้ำตาล','#74492b'],
+  ['ฟ้า','#4aa8e8'],['ส้ม','#f0781e'],['เขียว','#238a4b'],['ม่วง','#7b3fb5'],['ทอง','#cfa63a'],['เหลือง','#f5cc1b'],['ครีม','#efe4c4'],['เบจ','#d9c7a3'],['ชมพู','#ee7fb0']];
+function colorDot(v){
+  const s = String(v || '').trim(), c = CAR_COLORS.find(x => s.startsWith(x[0]));
+  return c ? '<i class="sw" style="background:' + c[1] + '"></i>' : '';
+}
+function telLink(v){
+  const s = String(v || '').trim(), d = s.replace(/[\s-]/g, '');
+  return /^0\d{8,9}$/.test(d) ? '<a class="tel" href="tel:' + d + '">' + esc(s) + '</a>' : esc(s);
+}
+/* บอกเสมอว่าตารางกำลังกรองอะไรอยู่ และเอาออกได้ทีละเงื่อนไข */
+function renderActiveFilters(){
+  const box = document.getElementById('tbAct'), t = document.getElementById('filterType').value, q = document.getElementById('searchBox').value.trim();
+  const x = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  box.classList.toggle('show', !!(t || q));
+  box.innerHTML = (t || q) ? '<span>กำลังกรอง</span>' + (t ? '<button type="button" onclick="dropFilter(\'filterType\')">' + esc(t.replace('รถยนต์', '')) + x + '</button>' : '') +
+    (q ? '<button type="button" onclick="dropFilter(\'searchBox\')">ค้นหา: ' + esc(q) + x + '</button>' : '') : '';
+}
+function dropFilter(id){ document.getElementById(id).value = ''; applyFilters(); }
+
 // ==================== RENDER TABLE ====================
 function renderTable(data, page){
+  renderActiveFilters();
   try{ renderInsights(data); }catch(e){ console.warn('ภาพรวม:', e); }   // V35: กราฟใช้แถวชุดเดียวกับตาราง
   const tbody = document.getElementById('dataTableBody');
   if(!data.length){
@@ -21067,27 +21366,23 @@ function renderTable(data, page){
     const delay  = Math.min(i * 16, 360);
     const idAttr = esc(String(c.id));   // V17: id ที่มีเครื่องหมาย " จะทำให้ HTML attribute แตก
     return `<tr style="animation-delay:${delay}ms" data-rowid="${idAttr}">
-      <td>
+      <td class="d-act">
         <div class="action-btns">
-          <button class="btn-icon btn-edit" data-editid="${idAttr}"
-            onclick="editCarById(this.dataset.editid,event)"
-            title="แก้ไข" aria-label="แก้ไข">✏️</button>
-          <button class="btn-icon btn-del" data-delid="${idAttr}"
-            onclick="deleteCarById(this.dataset.delid,event)"
-            title="ลบ" aria-label="ลบ">🗑️</button>
+          <button class="btn-icon btn-edit" data-editid="${idAttr}" onclick="editCarById(this.dataset.editid,event)" title="แก้ไข" aria-label="แก้ไข ${esc(c.plate)}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button>
+          <button class="btn-icon btn-del" data-delid="${idAttr}" onclick="deleteCarById(this.dataset.delid,event)" title="ลบ" aria-label="ลบ ${esc(c.plate)}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
         </div>
       </td>
-      <td>${getTypeBadge(c.type||'')}</td>
-      <td>${esc(c.no)}</td>
-      <td class="col-month">${esc(normalizeYearText(c.month))}</td>
-      <td><strong>${esc(c.name)}</strong></td>
-      <td>${esc(c.tel)}</td>
-      <td><span class="plate-badge">${esc(c.plate)}</span></td>
-      <td class="col-province">${esc(c.lp)}</td>
-      <td>${esc(c.brand)}${c.model?' <span style="color:var(--text-sub)">'+esc(c.model)+'</span>':''}</td>
-      <td class="col-color">${esc(c.color)}</td>
-      <td>${c.level?'<span class="level-badge">'+esc(c.level)+'</span>':''}</td>
-      <td>${esc(c.shop)}</td>
+      <td class="d-type">${getTypeBadge(c.type||'')}</td>
+      <td class="d-more" data-l="Rec.No">${esc(c.no)}</td>
+      <td class="d-more col-month" data-l="เดือน/ปี">${esc(normalizeYearText(c.month))}</td>
+      <td class="d-name"><strong>${esc(c.name)}</strong></td>
+      <td class="d-tel">${telLink(c.tel)}</td>
+      <td class="d-plate"><span class="plate-badge">${esc(c.plate)}</span></td>
+      <td class="d-more col-province">${esc(c.lp)}</td>
+      <td class="d-car">${esc(c.brand)}${c.model?' <span style="color:var(--text-sub)">'+esc(c.model)+'</span>':''}</td>
+      <td class="d-more col-color">${colorDot(c.color)}${esc(c.color)}</td>
+      <td class="d-more">${c.level?'<span class="level-badge">'+esc(c.level)+'</span>':''}</td>
+      <td class="d-more">${esc(c.shop)}</td>
     </tr>`;
   }).join('');
 
@@ -21146,25 +21441,27 @@ function renderPagination(total, page){
   const totalPages = Math.ceil(total/PAGE_SIZE)||1;
   const piTotal = document.getElementById('piTotal');
   const piPage  = document.getElementById('piPage');
-  if(piTotal) piTotal.textContent = `รวม ${total} รายการ`;
+  if(piTotal) piTotal.textContent = total.toLocaleString('th-TH') + ' คัน';
   if(piPage){
     if(total>0){
       const s=(page-1)*PAGE_SIZE+1, e=Math.min(page*PAGE_SIZE,total);
-      piPage.textContent=`| หน้า ${page}/${totalPages}  (${s}–${e})`;
+      piPage.textContent=`แสดงคันที่ ${s.toLocaleString('th-TH')}–${e.toLocaleString('th-TH')}`;
     } else {
-      piPage.textContent='| ไม่พบข้อมูล';
+      piPage.textContent='';
     }
   }
-  const btns = document.getElementById('pageBtns');
-  if(totalPages<=1){btns.innerHTML='';return;}
+  const btns = document.getElementById('pageBtns'), btns2 = document.getElementById('pageBtns2');
+  document.getElementById('pgBottom').style.display = totalPages > 1 ? '' : 'none';
+  document.getElementById('piPage2').textContent = 'หน้า ' + page + ' จาก ' + totalPages;
+  if(totalPages<=1){btns.innerHTML=btns2.innerHTML='';return;}
   let html='';
-  html+=`<button class="page-btn" onclick="goPage(${page-1})" ${page<=1?'disabled':''}>‹</button>`;
+  html+=`<button class="page-btn" aria-label="หน้าก่อน" onclick="goPage(${page-1})" ${page<=1?'disabled':''}>‹</button>`;
   let s=Math.max(1,page-2), e=Math.min(totalPages,s+4);
   if(s>1) html+=`<button class="page-btn" onclick="goPage(1)">1</button>${s>2?'<span style="padding:0 3px;color:var(--text-sub)">…</span>':''}`;
   for(let i=s;i<=e;i++) html+=`<button class="page-btn${i===page?' active':''}" onclick="goPage(${i})">${i}</button>`;
   if(e<totalPages) html+=`${e<totalPages-1?'<span style="padding:0 3px;color:var(--text-sub)">…</span>':''}<button class="page-btn" onclick="goPage(${totalPages})">${totalPages}</button>`;
-  html+=`<button class="page-btn" onclick="goPage(${page+1})" ${page>=totalPages?'disabled':''}>›</button>`;
-  btns.innerHTML=html;
+  html+=`<button class="page-btn" aria-label="หน้าถัดไป" onclick="goPage(${page+1})" ${page>=totalPages?'disabled':''}>›</button>`;
+  btns.innerHTML=btns2.innerHTML=html;   // มีทั้งบนและล่าง อ่านจบหน้าแล้วกดต่อได้เลย
 }
 
 function goPage(p){
@@ -21396,6 +21693,8 @@ function resetForm(){
 
 // ==================== FORM MODE ====================
 function setFormMode(mode){
+  const ft=document.getElementById('formTitle');
+  if(ft) ft.textContent=mode==='edit'?'แก้ไขทะเบียนรถ '+(document.getElementById('inPlate').value||''):'เพิ่มทะเบียนรถ';
   const fa=document.getElementById('formActions');
   const lbl=document.getElementById('formModeLabel');
   if(mode==='edit'){
@@ -21511,24 +21810,14 @@ function storageUsedMB(){
 }
 
 /* บอกให้ชัดว่า "ข้อมูลถูกบันทึกไว้ที่ไหนแล้วบ้าง" — เครื่อง / Google Sheets */
+var _lastLocalOk = false;
 function updateSaveChip(localOk){
   const el = document.getElementById('saveStateChip');
   if(!el) return;
-  const mb = storageUsedMB().toFixed(2);
-  /* V27: ระบุให้ชัดว่าข้อมูลถูกเก็บไว้ที่ใดบ้าง — IndexedDB / สำเนาในเครื่อง / คลาวด์
-     ผู้ใช้จะได้ไม่ต้องเดาว่าข้อมูลปลอดภัยหรือยังเมื่อเห็นข้อความเตือน */
-  const where = [];
-  if(idbAvailable) where.push('🗄️ IndexedDB');
-  if(localOk)      where.push('💾 สำเนา ' + mb + ' MB');
-  if(CLOUD_URL)    where.push('☁️ Google Sheets');
-
-  if(where.length){
-    el.textContent = 'บันทึกไว้ที่ ' + where.join(' · ');
-    el.title = 'ข้อมูลถูกบันทึกไว้ที่ ' + where.join(', ') + ' — ปลอดภัยแล้ว';
-  }else{
-    el.textContent = '⛔ ยังไม่ได้บันทึกที่ใดเลย';
-    el.title = 'เบราว์เซอร์ปฏิเสธการจัดเก็บทั้งหมด และยังไม่ได้เชื่อมคลาวด์ กรุณาส่งออก JSON';
-  }
+  _lastLocalOk = !!localOk;
+  const local = idbAvailable || localOk, cloud = CLOUD_URL && cloudState === 'online';
+  el.textContent = local && cloud ? 'บันทึกในเครื่องและ Google Sheets แล้ว' : cloud ? 'บันทึกบน Google Sheets แล้ว' : local ? 'บันทึกในเครื่องนี้แล้ว' : 'ยังไม่ได้บันทึกที่ใดเลย';
+  el.title = local || cloud ? 'พื้นที่สำเนาในเครื่อง ' + storageUsedMB().toFixed(2) + ' MB' : 'เบราว์เซอร์ปฏิเสธการจัดเก็บ และยังไม่ได้เชื่อมคลาวด์ กรุณาส่งออก JSON';
 }
 
 
@@ -21773,11 +22062,14 @@ function confirmReset(){
 }
 
 // ==================== THEME ====================
+function themeIcon(dark){
+  return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/>':'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>')+'</svg>';
+}
 function toggleTheme(){
   const current=document.body.getAttribute('data-theme')||'light';
   const next=current==='light'?'dark':'light';
   document.body.setAttribute('data-theme',next);
-  document.getElementById('themeBtn').textContent=next==='dark'?'☀️':'🌓';
+  document.getElementById('themeBtn').innerHTML=themeIcon(next==='dark');
   lsSet('carDB_theme',next);
 }
 (function initTheme(){
@@ -21787,16 +22079,29 @@ function toggleTheme(){
   else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){theme='dark';}
   document.body.setAttribute('data-theme',theme);
   const btn=document.getElementById('themeBtn');
-  if(btn) btn.textContent=theme==='dark'?'☀️':'🌓';
+  if(btn) btn.innerHTML=themeIcon(theme==='dark');
 })();
 
 // ==================== FORM TOGGLE ====================
+/* ปุ่ม "เพิ่มทะเบียนรถ" ต้องได้ฟอร์มเปล่าเสมอ ถ้ากำลังแก้ไขคันอื่นค้างอยู่ให้เริ่มใหม่
+   ไม่งั้นข้อมูลรถคันใหม่จะไปทับคันที่เปิดแก้ไขไว้ */
+function formMenu(){
+  const f=document.getElementById('formContent'), editing=!!document.getElementById('editCarId').value;
+  if(editing) resetForm();
+  if(!editing || !f.classList.contains('active')) toggleForm();
+  if(f.classList.contains('active')) f.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeForm(){
+  if(document.getElementById('editCarId').value) resetForm();
+  if(document.getElementById('formContent').classList.contains('active')) toggleForm();
+}
 function toggleForm(){
   const f=document.getElementById('formContent');
   const bar=document.getElementById('formToggleBar');
   const icon=document.getElementById('toggleIcon');
   const active=f.classList.toggle('active');
   bar.setAttribute('aria-expanded',active?'true':'false');
+  document.getElementById('tabForm').setAttribute('aria-expanded',String(active));
   icon.textContent=active?'×':'+';
 }
 
@@ -21830,6 +22135,8 @@ function clearAllFilters(){
 }
 
 function jumpToFilter(type){
+  const cur = document.getElementById('filterType').value;
+  if(type && cur === type){ document.getElementById('filterType').value=''; applyFilters(); return; }
   document.getElementById('filterType').value=type;
   highlightKpi(type);
   applyFilters();
@@ -21995,6 +22302,7 @@ function cloudSetState(state, note){
   label.textContent    = note ? (text + ' — ' + note) : text;
   const chip = document.getElementById('cloudChip');
   if(chip) chip.title = label.textContent;   // V21: ข้อความเต็มดูได้จากการชี้เมาส์
+  try{ updateSaveChip(_lastLocalOk); }catch(e){}
   if(state === 'online' && time){
     time.textContent = 'อัปเดตล่าสุด ' + new Date().toLocaleTimeString('th-TH');
   }
@@ -23906,6 +24214,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   initInstallPrompt();   // V20: เชิญชวนติดตั้งแอปลงหน้าจอ (เฉพาะเมื่อยังไม่ได้ติดตั้ง)
   /* V29: คีย์ลัดสำหรับผู้ใช้ที่ทำงานกับระบบทุกวัน ลดการจับเมาส์
      ทุกปุ่มลัดถูกปิดไว้ขณะพิมพ์ในช่องกรอก เพื่อไม่ให้ไปรบกวนการกรอกข้อมูล */
+  document.querySelectorAll('.kpi-card,.kpi-hero').forEach(el => el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); el.click(); } }));
   document.addEventListener('keydown', e => {
     const tag = (e.target && e.target.tagName || '').toLowerCase();
     const typing = tag === 'input' || tag === 'select' || tag === 'textarea';
