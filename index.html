@@ -2015,6 +2015,25 @@ th.sort-desc::after{color:var(--primary)}
 /* ช่องติ๊กต้องเห็นว่าติ๊กอยู่หรือไม่ (เดิมถูกตั้งค่าของช่องกรอกทับจนเป็นกล่องเปล่า) */
 #sheetAutoInput{appearance:auto;-webkit-appearance:auto;width:20px !important;height:20px !important;min-height:0;padding:0;accent-color:var(--primary)}
 </style>
+<style id="safe-area">
+/* ==========================================================================
+   แอปที่ติดตั้งบน iPhone/iPad แสดงเต็มจอไปถึงใต้แถบเวลา-แบตเตอรี่
+   ทุกอย่างที่ชิดขอบบนต้องเว้น --sat · เบราว์เซอร์ทั่วไปค่านี้เป็น 0 จึงไม่เปลี่ยน
+   ========================================================================== */
+:root{--sat:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(var(--sat) + 8px)}
+.container{padding-top:calc(var(--sat) + 14px)}
+/* แถบทึบใต้เวลา-แบตเตอรี่ เลื่อนหน้าแล้วเนื้อหาไม่ซ้อนตัวเลข ตัวอักษรระบบอ่านชัดทั้งสองโหมด */
+body::before{content:'';position:fixed;left:0;right:0;top:0;height:var(--sat);z-index:8000;pointer-events:none;
+  background:linear-gradient(100deg,#3730a3,#6d28d9 60%,#a21caf)}
+.table-section thead th{top:var(--sat)}
+.toast-container{top:calc(var(--sat) + 14px)}
+.rpt-overlay{padding-top:calc(var(--sat) + 14px)}
+.rpt-toolbar{top:var(--sat)}
+@media print{body::before{display:none}}
+/* ไฟสถานะ: แสงรอบจุดเคยถูกตัดเป็นขอบเหลี่ยม */
+.cmd-chip .led{box-shadow:none !important}
+</style>
 </head>
 <body data-theme="light">
 
