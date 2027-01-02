@@ -1685,36 +1685,6 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
 .kpi-card .c-bar{background:rgba(15,23,42,.12)}
 .kpi-grid>.kpi-card,.kpi-card{animation-fill-mode:backwards}
 
-/* ---------- ภาพรวมข้อมูล (กราฟบนแดชบอร์ด) ---------- */
-.ins{margin-bottom:18px;padding:16px 18px;border-radius:22px;background:var(--bg-card);border:1px solid rgba(139,92,246,.28);box-shadow:var(--shadow-sm)}
-.ins-head{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
-.ins-head h2{font-size:1.06rem;font-weight:800;margin:0}
-.ins-scope{font-size:.84rem;font-weight:700;padding:3px 11px;border-radius:99px;background:#ede9fe;color:#5b21b6}
-[data-theme="dark"] .ins-scope{background:#3b2a6b;color:#ddd6fe}
-.ins-toggle{margin-left:auto;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(139,92,246,.4);background:transparent;color:var(--text-main);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
-.ins-text{margin:4px 0 12px;font-size:.92rem;line-height:1.65;color:var(--text-main)}
-.ins.closed .ins-text,.ins.closed .ins-grid{display:none}
-.ins-grid{display:grid;gap:20px 28px;grid-template-columns:1.25fr 1fr 1fr}
-@media(max-width:1000px){.ins-grid{grid-template-columns:1fr 1fr}.ins-box:first-child{grid-column:1/-1}}
-@media(max-width:620px){.ins-grid{grid-template-columns:1fr}}
-.ins-box{min-width:0}
-.ins-box h3{font-size:.88rem;font-weight:700;margin:0 0 8px}
-.ins-box small{display:block;font-size:.78rem;color:var(--text-sub);margin-top:6px}
-.ins-cols{display:flex;align-items:flex-end;gap:6px;height:150px;border-bottom:1px solid var(--border-soft)}
-.ins-cols div{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.78rem;font-weight:700}
-.ins-cols i{display:block;width:100%;max-width:44px;margin-top:3px;border-radius:6px 6px 0 0;background:#ea580c;transform-origin:50% 100%;animation:insUp .7s var(--spring) backwards}
-[data-theme="dark"] .ins-cols i{background:#fb923c}
-@keyframes insUp{from{transform:scaleY(0)}}
-.ins-x{display:flex;gap:6px;margin-top:4px}
-.ins-x span{flex:1 1 0;min-width:0;text-align:center;font-size:.72rem;color:var(--text-sub);line-height:1.25}
-.ins-row{display:grid;grid-template-columns:minmax(74px,auto) 1fr 44px;gap:9px;align-items:center;font-size:.84rem;padding:3.5px 0}
-.ins-row b{text-align:right;font-variant-numeric:tabular-nums}
-.ins-row u{display:block;height:12px;border-radius:0 6px 6px 0;background:#6d28d9;text-decoration:none;transform-origin:0 50%;animation:insIn .7s var(--spring) backwards}
-[data-theme="dark"] .ins-row u{background:#a78bfa}
-.ins-box.lv .ins-row u{background:#0e7490}
-[data-theme="dark"] .ins-box.lv .ins-row u{background:#22d3ee}
-@keyframes insIn{from{transform:scaleX(0)}}
-
 /* ---------- ศูนย์ส่งออกข้อมูล ---------- */
 .ex-grid{display:grid;gap:18px 26px;grid-template-columns:1.5fr 1fr}
 @media(max-width:900px){.ex-grid{grid-template-columns:1fr}}
@@ -1755,7 +1725,7 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
 
 @media (prefers-reduced-motion:reduce){
   .intro-dust,.in-trail,.bg-car,.clk::before{display:none}
-  .bgc,.in-lanes,.in-sun,.clk-ic .rays,.clk-time b,.ins-cols i,.ins-row u{animation:none !important}
+  .bgc,.in-lanes,.in-sun,.clk-ic .rays,.clk-time b{animation:none !important}
 }
 @media print{.bg-orbs,.ex-view{display:none !important}}
 </style>
@@ -1891,12 +1861,85 @@ tbody tr.v34-flash{animation:rowFlash 1.5s ease both}
   .kpi-hero .h-value{font-size:3rem}
 }
 
-/* ---------- ภาพรวม ---------- */
-.ins{border-color:var(--border);box-shadow:var(--shadow-md);padding:18px 20px;border-radius:20px}
-.ins-head h2{font-size:1.14rem}
-.ins-box h3{font-size:.92rem}
-.ins-row{font-size:.88rem;padding:4px 0}
-.ins-row u{height:13px}
+/* ---------- ภาพรวมข้อมูล ----------
+   แต่ละกราฟมีสีประจำตัวสีเดียว: เวลา = ส้ม · ยี่ห้อ = ม่วง · ชั้นจอด = เขียวน้ำทะเล */
+.ins{margin-bottom:20px;padding:20px;border-radius:24px;background:var(--bg-card);border:1px solid var(--border);box-shadow:var(--shadow-md)}
+.ins-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.ins-head .hi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#4338ca,#8b2fe0 55%,#ec4899)}
+.ins-head h2{font-size:1.2rem;font-weight:800;margin:0}
+.ins-scope{font-size:.86rem;font-weight:700;padding:3px 12px;border-radius:99px;background:#ede9fe;color:#5b21b6}
+[data-theme="dark"] .ins-scope{background:#3b2a6b;color:#ddd6fe}
+.ins-toggle{margin-left:auto;min-height:44px;padding:0 16px;border-radius:13px;border:1.5px solid var(--input-border);background:transparent;color:var(--text-main);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.ins.closed .ins-tiles,.ins.closed .ins-grid{display:none}
+
+/* ข้อสรุปสี่ช่อง แทนย่อหน้ายาวที่ต้องอ่านทั้งบรรทัด */
+.ins-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 14px}
+.ins-tile{--h:#6d28d9;min-width:0;display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;padding:13px 15px;border-radius:18px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--h) 15%,var(--bg-card)),color-mix(in srgb,var(--h) 5%,var(--bg-card)))}
+.ins-tile.b{--h:#8b2fe0}.ins-tile.a{--h:#be185d}.ins-tile.l{--h:#0e7490}.ins-tile.m{--h:#c2410c}
+.ins-tile .ti{grid-row:1/4;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--h)}
+.ins-tile .ti .ico{width:23px;height:23px}
+.ins-tile span{font-size:.82rem;color:var(--text-sub)}
+.ins-tile b{font-size:1.16rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ins-tile em{font-style:normal;font-size:.84rem;font-weight:600;color:var(--text-main);font-variant-numeric:tabular-nums}
+
+.ins-grid{display:grid;gap:14px;grid-template-columns:1.35fr 1fr 1fr}
+.ins-box{--h:#ea580c;--h2:#db2777;min-width:0;display:flex;flex-direction:column;padding:16px 16px 13px;border-radius:20px;border:1px solid color-mix(in srgb,var(--h) 20%,var(--border));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--h) 7%,var(--bg-card)),var(--bg-card) 62%)}
+.ins-box.br{--h:#6d28d9;--h2:#c026d3}.ins-box.lv{--h:#0e7490;--h2:#0d9488}
+[data-theme="dark"] .ins-box{--h:#fb923c;--h2:#f472b6}[data-theme="dark"] .ins-box.br{--h:#a78bfa;--h2:#e879f9}[data-theme="dark"] .ins-box.lv{--h:#22d3ee;--h2:#2dd4bf}
+.ins-box h3{font-size:.98rem;font-weight:800;margin:0}
+.ins-box h3 i{font-style:normal;font-weight:500;font-size:.82rem;color:var(--text-sub);margin-left:4px}
+.ins-box>div{flex:1;display:flex;flex-direction:column;min-width:0}
+.ins-box small{display:block;font-size:.8rem;line-height:1.55;color:var(--text-sub);margin-top:9px}
+
+/* กราฟเส้นรายเดือน: เส้นเป็น SVG ยืดตามกล่อง ตัวเลขและจุดเป็น HTML จึงไม่บิดเบี้ยว */
+.lc{position:relative;flex:1;min-height:216px;margin-top:12px;
+  background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--text-sub) 20%,transparent) 0 1px,transparent 1px 25%) 0 0/100% calc(100% - 1px);border-bottom:1px solid color-mix(in srgb,var(--text-sub) 45%,transparent)}
+.lc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:lcIn .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes lcIn{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px -10px -20px 0)}}
+.lc path.ln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lc .pt{position:absolute;top:0;bottom:0;transform:translateX(-50%);outline:0}
+.lc .pt::before{content:'';position:absolute;inset:0;border-radius:8px;background:color-mix(in srgb,var(--h) 12%,transparent);opacity:0;transition:opacity .15s}
+.lc .pt u{position:absolute;left:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:var(--bg-card);border:3px solid var(--h);transition:transform .2s}
+.lc .pt b{position:absolute;left:50%;transform:translate(-50%,calc(-100% - 10px));padding:1px 5px;border-radius:7px;font-size:.78rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lc .pt.pk u{background:var(--h)}
+.lc .pt.pk b{color:#fff;background:#c2410c;font-size:.82rem;padding:2px 6px;margin-top:-5px}
+[data-theme="dark"] .lc .pt.pk b{background:#fdba74;color:#3b1206}
+@media(hover:hover){.lc .pt:hover::before{opacity:1}.lc .pt:hover u{transform:scale(1.35)}}
+.lc .pt:focus::before{opacity:1}
+.lc-x{position:relative;height:38px;margin-top:6px}
+.lc-x span{position:absolute;transform:translateX(-50%);text-align:center;font-size:.76rem;line-height:1.35;color:var(--text-sub);white-space:nowrap}
+.lc-x .now{color:var(--text-main);font-weight:700}
+
+/* แถบอันดับยี่ห้อ และชั้นจอดเรียงจากชั้นบนลงล่างเหมือนตัวอาคาร */
+.rk{flex:1;display:flex;flex-direction:column;gap:3px;margin-top:10px}
+.rk div{display:grid;grid-template-columns:24px minmax(0,98px) minmax(20px,1fr) auto 46px;gap:9px;align-items:center;align-content:center;font-size:.88rem;min-height:26px;flex:1 1 auto;max-height:46px}
+.lv .rk div{grid-template-columns:72px minmax(20px,1fr) auto 46px;min-height:22px}
+.rk s{text-decoration:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:.78rem;font-weight:800;color:var(--h);background:color-mix(in srgb,var(--h) 15%,transparent)}
+.rk div:nth-child(1) s{color:#fff;background:#6d28d9}
+.rk span{line-height:1.25;overflow-wrap:anywhere}
+.lv .rk span{font-weight:600}
+.rk u{display:block;height:12px;border-radius:99px;text-decoration:none;overflow:hidden;background:color-mix(in srgb,var(--h) 13%,transparent)}
+.rk u i{display:block;height:100%;min-width:3px;border-radius:99px;background:linear-gradient(90deg,var(--h),var(--h2));transform-origin:0 50%;animation:insIn .8s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes insIn{from{transform:scaleX(0)}}
+.rk b{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.rk em{font-style:normal;text-align:right;font-size:.8rem;color:var(--text-sub);font-variant-numeric:tabular-nums}
+.rk .mx span,.rk .mx em{font-weight:800;color:var(--text-main)}
+.ins-none{margin:auto;padding:30px 0;text-align:center;color:var(--text-sub);font-size:.9rem}
+
+@media(max-width:1180px){.ins-grid{grid-template-columns:1fr 1fr}.ins-box.mo{grid-column:1/-1}.ins-tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  .ins{padding:15px 13px}.ins-grid{grid-template-columns:1fr}.ins-tiles{gap:9px}
+  .ins-tile{padding:11px;gap:0 9px}.ins-tile .ti{width:34px;height:34px;border-radius:11px}.ins-tile .ti .ico{width:18px;height:18px}.ins-tile b{font-size:1rem}.ins-tile span,.ins-tile em{font-size:.78rem}
+  .ins-box{padding:14px 12px 11px}
+  /* จอแคบ 12 เดือนตัวเลขจะชนกัน จึงโชว์เฉพาะจุดสูงสุดกับเดือนล่าสุด แตะจุดอื่นเพื่อดู */
+  .lc .pt b{opacity:0}.lc .pt.pk b,.lc .pt.ls b,.lc .pt:focus b{opacity:1}
+  .lc .pt:focus b{z-index:3;background:var(--bg-card);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .lc .pt.pk:focus b{background:#c2410c}
+  .lc-x span{font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){.lc svg,.rk u i{animation:none}}
 
 /* ---------- ตารางทะเบียนรถ ---------- */
 .table-section{border-radius:20px;border-color:var(--border);animation:none;box-shadow:var(--shadow-md);overflow:clip}
@@ -2465,12 +2508,12 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:var(--sat);z-
 
   <!-- ===== V35: ภาพรวมข้อมูล (เปลี่ยนตามตัวกรองและคำค้นหา) ===== -->
   <section class="ins" id="insights" aria-label="ภาพรวมข้อมูล">
-    <div class="ins-head"><h2>ภาพรวมข้อมูล</h2><span class="ins-scope" id="insScope"></span><button class="ins-toggle" id="insToggle" type="button" onclick="toggleInsights()">ซ่อนกราฟ</button></div>
-    <p class="ins-text" id="insText"></p>
+    <div class="ins-head"><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7.500 14.500l4-4.500 3 2.500 4.500-6"/></svg></span><h2>ภาพรวมข้อมูล</h2><span class="ins-scope" id="insScope"></span><button class="ins-toggle" id="insToggle" type="button" onclick="toggleInsights()">ซ่อนกราฟ</button></div>
+    <div class="ins-tiles" id="insTiles"></div>
     <div class="ins-grid">
-      <div class="ins-box"><h3>จำนวนที่ลงทะเบียนรายเดือน (คัน)</h3><div id="insMonth"></div></div>
-      <div class="ins-box"><h3>ยี่ห้อที่พบมากที่สุด (คัน)</h3><div id="insBrand"></div></div>
-      <div class="ins-box lv"><h3>ชั้นจอด (คัน)</h3><div id="insLevel"></div></div>
+      <div class="ins-box mo"><h3>ลงทะเบียนรายเดือน<i>(คัน)</i></h3><div id="insMonth"></div></div>
+      <div class="ins-box br"><h3>ยี่ห้อยอดนิยม<i>(คัน)</i></h3><div id="insBrand"></div></div>
+      <div class="ins-box lv"><h3>ชั้นจอด<i>(คัน)</i></h3><div id="insLevel"></div></div>
     </div>
   </section>
 
@@ -21470,6 +21513,8 @@ function toBuddhistYear(y){
   y = Number(y);
   if(!isFinite(y)) return null;
   if(y >= 1900 && y <= 1999) return 2500 + (y - 1900);   // 1969 → 2569 (ผู้ใช้ตั้งใจพิมพ์ พ.ศ.69)
+  if(y >= 2600 && y <= 2642) return y - 43;              // 2612 → 2569 (พิมพ์ 2069 แล้วถูกบวก 543)
+  if(y >= 2057 && y <= 2099) return y + 500;             // 2069 → 2569 (ปนกันระหว่าง ค.ศ.กับ พ.ศ.69)
   if(y >= 2000 && y <= 2199) return y + 543;             // 2026 → 2569
   if(y >= 2400 && y <= 2559) return toBuddhistYear(y - 543); // 2512 → 1969 → 2569 (ค่าที่เคยแปลงพลาด)
   return y;                                              // 2560 ขึ้นไป ถือว่าเป็น พ.ศ. ที่ถูกต้องแล้ว
@@ -23093,7 +23138,9 @@ function parseThaiDateText(v){
   // รูปแบบ วัน/เดือน/ปี (ปี 4 หลัก) — ตัวคั่นเป็น / - หรือ .
   const m1 = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);
   if(m1){
-    const day = Number(m1[1]), mon = Number(m1[2]) - 1;
+    let day = Number(m1[1]), mon = Number(m1[2]) - 1;
+    /* ช่องกลางเกิน 12 เป็นเดือนไม่ได้ จึงเป็นรูปแบบ เดือน/วัน/ปี เช่น 9/22/2026 (พบ 717 คันในข้อมูลจริง) */
+    if(mon > 11 && day <= 12){ const x = mon + 1; mon = day - 1; day = x; }
     /* ใช้ตัวแปลงปีชุดเดียวกับที่ใช้แสดงผล เพื่อให้รองรับทุกรูปแบบที่ปนกันในข้อมูลจริง
        (ค.ศ.1969 ที่ Excel ตีความผิด · พ.ศ.2569 · ค.ศ.2026) แล้วค่อยแปลงกลับเป็น ค.ศ. */
     const year = toBuddhistYear(m1[3]) - 543;
@@ -24544,7 +24591,13 @@ function initClock(){
    นับจากแถวเดียวกับที่ตารางแสดง กดการ์ดประเภทหรือค้นหาแล้วกราฟเปลี่ยนตามทันที */
 function regMonthOf(c){
   let d = parseThaiDateText(c.month);
-  if(!d && c.createdAt && !String(c.month || '').trim()){ const x = new Date(c.createdAt); if(!isNaN(x)) d = x; }
+  const made = c.createdAt ? new Date(c.createdAt) : null, hasMade = made && !isNaN(made);
+  /* วันลงทะเบียนอยู่หลังเวลาที่กดบันทึกไม่ได้ ถ้าเกิดขึ้นและสลับวัน/เดือนแล้วพอดี แปลว่าต้นทางเป็น เดือน/วัน/ปี */
+  if(d && hasMade && d - made > 86400000 && d.getDate() <= 12){
+    const sw = new Date(d.getFullYear(), d.getDate() - 1, d.getMonth() + 1);
+    if(sw - made <= 86400000) d = sw;
+  }
+  if(!d && hasMade && !String(c.month || '').trim()) d = made;
   return d ? d.getFullYear() * 12 + d.getMonth() : null;
 }
 function countBy(rows, fn){
@@ -24552,54 +24605,76 @@ function countBy(rows, fn){
   rows.forEach(r => { const k = fn(r); if(k !== null && k !== '') m.set(k, (m.get(k) || 0) + 1); });
   return m;
 }
+const INS_ICO = {
+  a:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15.500 3.700A9 9 0 0 1 20.300 8.500h-4.800z"/>',
+  b:'<path d="M4 16v-3.500l2-5Q6.500 6 8 6h8q1.500 0 2 1.500l2 5V16M4 12.500h16M4 16h16v2.500h-3V16M7 16v2.500H4V16"/>',
+  l:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M10 17V8h2.800a2.600 2.600 0 0 1 0 5.200H10"/>',
+  m:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>'
+};
+/* ลำดับความสูงของชั้นจอด: B < B ครึ่ง < 1 < 1 ครึ่ง ... ค่าที่อ่านไม่ออกไว้ล่างสุด */
+function levelRank(s){
+  const m = String(s).match(/ชั้น\.?\s*(B|\d+)/i);
+  return m ? (/b/i.test(m[1]) ? 0 : Number(m[1])) + (s.includes('ครึ่ง') ? .5 : 0) : -1;
+}
 let _insRows = null;
 function renderInsights(rows){
   const host = document.getElementById('insights');
   if(!host || rows === _insRows) return;
   _insRows = rows;
-  const n = rows.length, num = v => v.toLocaleString('th-TH');
-  const type = (document.getElementById('filterType') || {}).value || '';
-  const q = ((document.getElementById('searchBox') || {}).value || '').trim();
-  document.getElementById('insScope').textContent =
-    (type ? type.replace('รถยนต์', '') : 'ทุกประเภท') + (q ? ' · ค้นหา "' + q + '"' : '') + ' · ' + num(n) + ' คัน';
+  const $ = id => document.getElementById(id);
+  const n = rows.length, num = v => v.toLocaleString('th-TH'), pct = (v, t) => (t ? v * 100 / t : 0).toFixed(1) + '%';
+  const type = ($('filterType') || {}).value || '', q = (($('searchBox') || {}).value || '').trim();
+  const typeName = k => { const t = RPT_TYPES.find(x => x.key === k); return t ? t.label : k.replace('รถยนต์', '') || 'ไม่ระบุ'; };
+  const monName = k => TH_MONTHS_FULL[k % 12] + ' ' + (Math.floor(k / 12) + 543);
+  $('insScope').textContent = (type ? typeName(type) : 'ทุกประเภท') + (q ? ' · ค้นหา "' + q + '"' : '') + ' · ' + num(n) + ' คัน';
 
-  const top = (m, k) => [...m.entries()].sort((a, b) => b[1] - a[1] || thCollate(a[0], b[0])).slice(0, k);
-  const brands = countBy(rows, c => String(c.brand || '').trim());
-  const levels = countBy(rows, c => String(c.level || '').trim());
-  const months = countBy(rows, regMonthOf);
-  const sum = m => [...m.values()].reduce((a, b) => a + b, 0);
-  const bars = list => {
-    const max = Math.max(1, ...list.map(x => x[1]));
-    return list.length ? list.map(([k, v], i) => '<div class="ins-row"><span>' + esc(k) + '</span><u style="width:' + (v * 100 / max).toFixed(1) + '%;animation-delay:' + i * 45 + 'ms"></u><b>' + num(v) + '</b></div>').join('')
-                       : '<small>ไม่มีข้อมูลในช่องนี้</small>';
-  };
+  const rank = m => [...m.entries()].sort((a, b) => b[1] - a[1] || thCollate(a[0], b[0]));
+  const sum = l => l.reduce((a, x) => a + x[1], 0);
+  const brands = rank(countBy(rows, c => String(c.brand || '').trim()));
+  const levels = rank(countBy(rows, c => String(c.level || '').trim()));
+  const t = thaiNow(), nowK = t.y * 12 + t.m - 1;
+  const allM = countBy(rows, regMonthOf);
+  /* เดือนที่ยังมาไม่ถึงคือพิมพ์ปีผิดแน่นอน ถ้าปล่อยเข้ากราฟ แกนเวลาจะถูกลากไปอนาคตจนข้อมูลจริงหลุดจอ */
+  const months = new Map([...allM].filter(([k]) => k <= nowK)), mList = rank(new Map([...months])), dated = sum(mList), future = sum([...allM]) - dated;
 
-  const topB = top(brands, 7);
-  document.getElementById('insBrand').innerHTML = bars(topB);
-  document.getElementById('insLevel').innerHTML = bars([...levels.entries()].sort((a, b) => thCollate(a[0], b[0])).slice(0, 8)) +
-    (n ? '<small>ระบุชั้น ' + num(sum(levels)) + ' จาก ' + num(n) + ' คัน</small>' : '');
+  /* ---- ข้อสรุป ---- */
+  const tile = (c, label, val, sub) => '<div class="ins-tile ' + c + '"><i class="ti"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + INS_ICO[c] + '</svg></i><span>' + label + '</span><b>' + esc(val) + '</b><em>' + sub + '</em></div>';
+  const best = l => l.length ? [l[0][0], num(l[0][1]) + ' คัน'] : ['ไม่มีข้อมูล', '-'];
+  const types = rank(countBy(rows, c => c.type || '')), bt = best(types), bb = best(brands), bl = best(levels);
+  $('insTiles').innerHTML =
+    (type ? tile('a', 'สัดส่วนจากรถทั้งหมด', pct(n, cars.length), num(n) + ' จาก ' + num(cars.length) + ' คัน')
+          : tile('a', 'กลุ่มใหญ่ที่สุด', types.length ? typeName(bt[0]) : bt[0], bt[1] + (n ? ' · ' + pct(types.length ? types[0][1] : 0, n) : ''))) +
+    tile('b', 'ยี่ห้อที่พบมากที่สุด', bb[0], bb[1] + (brands.length ? ' · ' + pct(brands[0][1], n) : '')) +
+    tile('l', 'ชั้นที่จอดมากที่สุด', bl[0].replace('ชั้น.', 'ชั้น '), bl[1] + (levels.length ? ' · ' + pct(levels[0][1], sum(levels)) + ' ของที่ระบุชั้น' : '')) +
+    tile('m', 'เดือนที่ลงทะเบียนมากที่สุด', mList.length ? monName(mList[0][0]) : 'ไม่มีข้อมูล', mList.length ? num(mList[0][1]) + ' คัน' : '-');
 
-  /* เดือนที่ไม่มีรายการยังต้องแสดงเป็นช่องว่าง ไม่งั้นแกนเวลาจะหลอกตา */
-  let mHtml = '<small>ไม่มีรายการที่ระบุเดือน</small>';
-  if(months.size){
-    const last = Math.max(...months.keys()), first = Math.max(Math.min(...months.keys()), last - 11);
-    const seq = []; for(let k = Math.min(first, last - 5); k <= last; k++) seq.push([k, months.get(k) || 0]);
-    const max = Math.max(1, ...seq.map(x => x[1]));
-    mHtml = '<div class="ins-cols">' + seq.map(([, v], i) => '<div>' + (v ? num(v) : '') + '<i style="height:' + (v ? Math.max(2, v * 82 / max) : 0).toFixed(1) + '%;animation-delay:' + i * 50 + 'ms"></i></div>').join('') + '</div>' +
-      '<div class="ins-x">' + seq.map(([k]) => '<span>' + TH_MONTHS[k % 12] + '<br/>' + String(Math.floor(k / 12) + 543).slice(2) + '</span>').join('') + '</div>' +
-      '<small>ระบุเดือนได้ ' + num(sum(months)) + ' จาก ' + num(n) + ' คัน' + (n > sum(months) ? ' ที่เหลือกรอกเฉพาะปีหรือเว้นว่าง' : '') + '</small>';
+  /* ---- รายเดือน ---- */
+  const none = s => '<p class="ins-none">' + s + '</p>';
+  if(!months.size) $('insMonth').innerHTML = none('ไม่มีรายการที่ระบุเดือน');
+  else{
+    const last = Math.max(...months.keys()), start = Math.min(last - 5, Math.max(Math.min(...months.keys()), last - 11));
+    const seq = []; for(let k = start; k <= last; k++) seq.push([k, months.get(k) || 0]);   // เดือนที่ไม่มีรายการต้องเป็น 0 ไม่ใช่ข้ามไป
+    const max = Math.max(1, ...seq.map(x => x[1])), N = seq.length, peak = seq.findIndex(x => x[1] === max);
+    const X = i => (i + .5) * 100 / N, Y = v => 96 - v * 78 / max;
+    const line = seq.map(([, v], i) => { if(!i) return 'M' + X(0) + ' ' + Y(v); const mx = (X(i - 1) + X(i)) / 2; return 'C' + mx + ' ' + Y(seq[i - 1][1]) + ' ' + mx + ' ' + Y(v) + ' ' + X(i) + ' ' + Y(v); }).join('');
+    const shown = sum(seq), old = dated - shown, unk = n - dated;
+    $('insMonth').innerHTML = '<div class="lc"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lcA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f97316" stop-opacity=".46"/><stop offset="1" stop-color="#ec4899" stop-opacity=".03"/></linearGradient><linearGradient id="lcL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset=".55" stop-color="#ea580c"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>' +
+      '<path d="' + line + 'L' + X(N - 1) + ' 100L' + X(0) + ' 100Z" fill="url(#lcA)"/><path class="ln" d="' + line + '" stroke="url(#lcL)"/></svg>' +
+      seq.map(([k, v], i) => '<div class="pt' + (i === peak ? ' pk' : '') + (i === N - 1 ? ' ls' : '') + '" tabindex="0" style="left:' + X(i) + '%;width:' + 100 / N + '%" title="' + monName(k) + ' ' + num(v) + ' คัน"><u style="top:' + Y(v) + '%"></u><b style="top:' + Y(v) + '%">' + num(v) + '</b></div>').join('') + '</div>' +
+      '<div class="lc-x">' + seq.map(([k], i) => '<span' + (k === nowK ? ' class="now"' : '') + ' style="left:' + X(i) + '%">' + TH_MONTHS[k % 12] + (i === 0 || k % 12 === 0 || i === N - 1 ? '<br/>' + String(Math.floor(k / 12) + 543) : '') + '</span>').join('') + '</div>' +
+      '<small>ในกราฟ ' + num(shown) + ' คัน' + (old ? ' · ก่อนหน้านี้ ' + num(old) + ' คัน' : '') + (unk - future ? ' · ไม่ได้ระบุเดือน ' + num(unk - future) + ' คัน' : '') + (future ? ' · วันที่เกินปัจจุบัน ' + num(future) + ' คัน' : '') + '</small>';
   }
-  document.getElementById('insMonth').innerHTML = mHtml;
 
-  let text = 'ไม่มีข้อมูลตามเงื่อนไขที่เลือก';
-  if(n){
-    const parts = [];
-    if(!type){ const t = top(countBy(rows, c => c.type || ''), 1)[0]; if(t) parts.push('กลุ่มใหญ่ที่สุดคือ' + t[0].replace('รถยนต์', '') + ' ' + num(t[1]) + ' คัน (' + (t[1] * 100 / n).toFixed(1) + '%)'); }
-    if(topB.length > 1) parts.push('ยี่ห้อที่พบมากที่สุดคือ ' + topB[0][0] + ' และ ' + topB[1][0] + ' รวมกัน ' + ((topB[0][1] + topB[1][1]) * 100 / n).toFixed(1) + '% ของทั้งหมด');
-    if(months.size){ const mx = [...months.entries()].sort((a, b) => b[1] - a[1])[0]; parts.push('เดือนที่ลงทะเบียนมากที่สุดคือ' + TH_MONTHS_FULL[mx[0] % 12] + ' ' + (Math.floor(mx[0] / 12) + 543) + ' จำนวน ' + num(mx[1]) + ' คัน'); }
-    text = parts.join(' · ') || 'มี ' + num(n) + ' คัน';
-  }
-  document.getElementById('insText').textContent = text;
+  /* ---- แถบอันดับ ---- */
+  const bar = (v, max, i) => '<u><i style="width:' + (v * 100 / max).toFixed(1) + '%;animation-delay:' + i * 45 + 'ms"></i></u><b>' + num(v) + '</b>';
+  const B = brands.slice(0, 7), restB = brands.slice(7), noB = n - sum(brands);
+  $('insBrand').innerHTML = !B.length ? none('ไม่มีข้อมูลยี่ห้อ') : '<div class="rk">' + B.map(([k, v], i) => '<div><s>' + (i + 1) + '</s><span>' + esc(k) + '</span>' + bar(v, B[0][1], i) + '<em>' + pct(v, n) + '</em></div>').join('') + '</div>' +
+    '<small>' + [restB.length ? 'อีก ' + num(restB.length) + ' ยี่ห้อ รวม ' + num(sum(restB)) + ' คัน' : '', noB ? 'ไม่ได้ระบุยี่ห้อ ' + num(noB) + ' คัน' : ''].filter(Boolean).join(' · ') + '</small>';
+
+  const keep = levels.slice(0, 11), restL = sum(levels.slice(11)), totL = sum(levels), noL = n - totL;
+  const L = keep.slice().sort((a, b) => levelRank(b[0]) - levelRank(a[0]) || thCollate(b[0], a[0]));
+  $('insLevel').innerHTML = !L.length ? none('ไม่มีข้อมูลชั้นจอด') : '<div class="rk">' + L.map(([k, v], i) => '<div' + (v === levels[0][1] ? ' class="mx"' : '') + '><span>' + esc(k.replace('ชั้น.', 'ชั้น ')) + '</span>' + bar(v, levels[0][1], i) + '<em>' + pct(v, totL) + '</em></div>').join('') + '</div>' +
+    '<small>ระบุชั้นแล้ว ' + num(totL) + ' คัน' + (noL ? ' · ไม่ได้ระบุ ' + num(noL) + ' คัน' : '') + (restL ? ' · ชั้นอื่น ๆ ' + num(restL) + ' คัน' : '') + '</small>';
 }
 function toggleInsights(force){
   const box = document.getElementById('insights');
